@@ -1,60 +1,71 @@
 # BANIDO — Control Nexus
 
-Dashboard dokumentasi kasus multi-user. Penyimpanan akun dan laporan menggunakan Supabase PostgreSQL; password di-hash di server menggunakan scrypt.
+BANIDO adalah dashboard dokumentasi kasus dengan tema gelap merah. Aplikasi dibuka tanpa halaman login: pengunjung melihat intro, lalu masuk ke dashboard dengan sesi tamu terpisah. Setiap sesi hanya dapat membaca dan mengubah catatan laporannya sendiri.
 
 ## Fitur
-- Registrasi publik dan login multi-user.
-- Username unik dan password hash + salt acak.
-- Admin dapat melihat pengguna dan mengaktifkan/menonaktifkan akun.
-- Setiap pengguna hanya dapat melihat dan mengelola laporan miliknya.
-- Supabase PostgreSQL untuk penyimpanan persisten.
-- Endpoint pemeriksaan server: `GET /healthz`.
+- Intro video BANIDO (MP4) dengan tombol lewati dan kontrol suara.
+- Mode tamu tanpa registrasi atau login.
+- Satu sesi tamu terisolasi untuk setiap tab/browser session; token disimpan di sessionStorage.
+- Laporan dibatasi di server berdasarkan user_id sesi aktif.
+- Backend Node.js dan Supabase PostgreSQL.
+- Pembatasan percobaan pembuatan sesi tamu.
+- Endpoint pemeriksaan server: GET /healthz.
 
-## 1. Siapkan Supabase (gratis sesuai kuota paket)
+## 1. Supabase
 1. Buat project di https://supabase.com/.
-2. Buka **SQL Editor** pada project.
-3. Buka file `supabase/schema.sql` dari repositori ini, salin seluruh isinya, lalu jalankan di SQL Editor.
-4. Buka **Project Settings → API**. Salin **Project URL** dan **service_role secret key** (pada UI baru bisa bernama secret key).
-5. Jangan pernah menaruh service role key di `index.html`, GitHub, atau membagikannya. Key ini hanya untuk environment variable server.
+2. Buka SQL Editor.
+3. Jalankan seluruh isi `supabase/schema.sql`.
+4. Di Project Settings → API, salin Project URL dan service-role secret key.
+5. Simpan kedua nilai hanya di environment variables hosting. Jangan masukkan service-role key ke HTML, APK, atau GitHub.
 
-## 2. Deploy backend ke Render
-1. Buat akun di https://render.com/ dan hubungkan GitHub.
-2. Buat **New → Web Service**, pilih repo `reiitejii9-bit/reitejii`.
-3. Pilih runtime **Docker** (repo menyediakan Dockerfile).
-4. Tambahkan environment variables:
-   - `NODE_ENV` = `production`
-   - `HOST` = `0.0.0.0`
-   - `PORT` = `3000`
-   - `BANIDO_ADMIN_USERNAME` = `ryztyl`
-   - `BANIDO_ADMIN_PASSWORD` = password unik acak minimal 16 karakter
-   - `SUPABASE_URL` = Project URL dari Supabase
-   - `SUPABASE_SERVICE_ROLE_KEY` = service role secret key dari Supabase
-5. Deploy. Render akan memberikan alamat `onrender.com`.
+## 2. Tambahkan video intro
+Unggah file MP4 intro ke folder `assets/` dengan nama persis:
+`assets/BANIDO_intro.mp4`
 
-Jangan menambahkan service_role key ke file yang di-commit. Simpan hanya di Environment pada dashboard hosting.
+Video harus dapat diputar di browser Android (H.264 video + AAC audio disarankan). Jika file belum tersedia atau gagal dimuat, aplikasi otomatis melewati intro dan membuka dashboard.
+
+Catatan: konektor GitHub yang digunakan untuk mengubah kode hanya menerima file teks. Untuk MP4, unggah lewat halaman GitHub di browser:
+1. Buka https://github.com/reiitejii9-bit/reitejii
+2. Pilih **Add file → Upload files**.
+3. Buat/pilih folder `assets` dan pilih `BANIDO_intro.mp4`.
+4. Commit ke branch `main`.
+
+## 3. Deploy ke Render
+1. Hubungkan repository `reiitejii9-bit/reitejii` ke Render sebagai Web Service dengan runtime Docker.
+2. Atur environment variables:
+   - `NODE_ENV=production`
+   - `HOST=0.0.0.0`
+   - `PORT=3000`
+   - `BANIDO_ADMIN_USERNAME=ryztyl`
+   - `BANIDO_ADMIN_PASSWORD` = password acak unik minimal 16 karakter
+   - `SUPABASE_URL` = Project URL
+   - `SUPABASE_SERVICE_ROLE_KEY` = service-role secret key
+3. Deploy. Render memberikan URL publik `onrender.com`.
+
+Jangan pernah commit file `.env` atau secret key.
 
 ## Jalankan lokal (Node.js 20+)
-Salin `.env.example` menjadi `.env`, isi variabel Supabase dan password admin, lalu:
+Salin `.env.example` menjadi `.env`, isi variabel Supabase dan password admin, lalu jalankan:
+
 ```bash
 npm install
 npm start
-``
+```
+
 Buka http://127.0.0.1:3000.
 
-## Catatan penting
-- Saat startup pertama, server membuat akun admin dari `BANIDO_ADMIN_USERNAME` dan `BANIDO_ADMIN_PASSWORD`. Jika username itu sudah ada, role-nya dipastikan admin dan password yang sudah tersimpan tidak di-reset.
-- Sesi berada di memori server selama 12 jam dan berakhir ketika server restart.
-- Paket hosting gratis dapat membuat service tidur. Database tetap berada di Supabase.
-- File `data/users.json` dan `data/reports.json` versi lama tidak otomatis dipindahkan. Jika ada data lama yang perlu dipertahankan, ekspor dan migrasikan secara terpisah sebelum menghapus penyimpanan lama.
-- Aktifkan backup sesuai kebutuhan dan jangan bagikan secret key.
+## Privasi sesi tamu
+- Server membuat identitas acak untuk setiap sesi tamu; tidak ada akun atau password yang perlu diisi pengunjung.
+- Semua operasi laporan memakai user_id dari token sesi di server. Pengunjung tidak dapat memilih user_id sendiri.
+- Token sesi aktif maksimal 12 jam dan disimpan di sessionStorage. Menutup tab dapat mengakhiri akses sesi.
+- Data tamu disimpan pada database sampai dihapus. Sesi tamu yang kedaluwarsa tidak otomatis menghapus catatan.
+- Gunakan HTTPS untuk deployment publik dan lakukan backup database.
 
-## Endpoint API
-- `POST /api/register`, `POST /api/login`
-- `GET /api/me`, `POST /api/logout`
-- `GET/POST /api/reports`
-- `PATCH/DELETE /api/reports/:id`
-- `GET /api/admin/users`
-- `PATCH /api/admin/users/:id`
-- `GET /healthz`
+## Endpoint
+- `POST /api/guest-session` — membuat sesi tamu.
+- `GET /api/me` — profil sesi aktif.
+- `GET/POST /api/reports` — baca/tambah catatan milik sesi aktif.
+- `PATCH/DELETE /api/reports/:id` — ubah/hapus catatan milik sesi aktif.
+- `GET /healthz` — health check.
 
 BANIDO membantu dokumentasi kejadian dan persiapan laporan faktual. Aplikasi tidak mengirim laporan massal, spam, atau laporan berulang otomatis, dan tidak menjamin tindakan moderasi platform.
