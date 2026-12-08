@@ -46,6 +46,45 @@
 @keyframes redPulse{0%,100%{opacity:0}30%{opacity:.22}55%{opacity:0}}
 @media(max-width:600px){.intro-art{object-fit:cover;object-position:center}.intro-mark{font-size:10px;left:10px;bottom:14px}.intro-actions{right:10px;bottom:10px}.intro-actions button{padding:8px 10px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.intro-art,.art-vignette:after,.art-glitch,.art-pulse{animation:none;opacity:1;transform:none}}
+
+/* BANIDO monochrome + compact responsive layout */
+:root{color-scheme:dark;--bg:#050505;--panel:#101010;--panel2:#181818;--line:#454545;--neon:#f5f5f5;--text:#f5f5f5;--muted:#aaa;--red:#ddd;--gold:#eee}
+body{background:#050505;color:#f5f5f5}
+.app{background:#050505}
+.sidebar{background:#080808;border-color:#454545}
+.brand h1,.login-card h1,.hero h1,.tile b,.panel h3,.sigil,.hero .eyebrow,.eyebrow{color:#fff;text-shadow:none}
+.sigil{border-color:#aaa;box-shadow:none}
+.nav-label,.side-bottom,.brand small,.topbar p,.pill,.stat small,.stat span,.tile span,.hint,.meta{color:#aaa}
+.nav button{color:#ddd}
+.nav button.active,.nav button:hover{background:#242424;border-color:#888;color:#fff}
+.main{zoom:.86;padding:18px;max-width:none;width:auto}
+.hero{min-height:165px;background:#111;border-color:#555;padding:22px}
+.hero p{color:#ddd}
+.stats{gap:9px;margin:12px 0}
+.stat,.panel,.tile{background:#111;border-color:#444;padding:13px}
+.stat strong{color:#fff}
+.tiles{gap:9px}
+.tile{min-height:100px;color:#fff}
+.tile:hover{border-color:#fff;transform:translateY(-1px)}
+.btn,.btn.ghost{background:#171717;border-color:#777;color:#fff}
+.btn:hover{border-color:#fff;box-shadow:0 0 10px #ffffff20}
+.btn.primary{background:#eee;color:#080808;border-color:#fff}
+.field input,.field select,.field textarea,.search{background:#080808;border-color:#555;color:#fff}
+.field label{color:#ddd}
+.record{background:#090909;border-color:#444}
+.record p{color:#ddd}
+.tag{border-color:#888;color:#fff}
+.notice{background:#171717;border-left-color:#aaa;color:#ddd}
+.anime-panel{background:#111;border-color:#555}
+.developer-credit{border-color:#555;color:#aaa}
+.developer-credit span,.developer-credit i{color:#fff}
+.footer{margin-top:26px;padding:25px 12px 30px;border-top:1px solid #555;background:#080808;color:#fff;font-size:11px;line-height:1.9;letter-spacing:1.8px}
+.footer strong{display:block;font:800 17px Orbitron,sans-serif;letter-spacing:4px;color:#fff}
+.footer span{display:block;margin-top:5px;color:#bbb;font-size:10px;letter-spacing:1.5px}
+@media(max-width:900px){.main{zoom:.9;padding:14px}.sidebar{width:200px}.main{margin-left:200px}}
+@media(max-width:650px){.main{zoom:.94;margin:0;padding:11px}.sidebar{width:auto}.hero{min-height:145px;padding:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{padding:20px 8px 24px}}
+@media(max-width:390px){.main{zoom:.9}.tiles{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+
 </style></head><body>
 <section id="introScreen" class="intro-screen cinematic-intro" aria-label="BANIDO intro">
 <div class="intro-scene intro-artwork"><img class="intro-art" src="assets/banido-intro.webp" alt="BANIDO intro artwork"><div class="art-vignette"></div><div class="art-pulse"></div><div class="art-glitch"></div><div class="art-scan"></div></div><div class="intro-mark">BANIDO // N4HM13R NODDEV</div><div class="intro-actions"><button id="soundToggle" type="button">AKTIFKAN SUARA</button><button id="skipIntro" type="button">LEWATI INTRO</button></div></section>
@@ -56,7 +95,7 @@
 <section id="reports" class="view"><div class="grid2"><section class="panel"><h3>CREATE REPORT NOTE</h3><form id="reportForm"><input type="hidden" id="editId"><div class="field"><label>Platform</label><select id="platform"><option>WhatsApp</option><option>Instagram</option><option>Facebook</option><option>Telegram</option><option>Lainnya</option></select></div><div class="field"><label>Nomor / username / tautan akun</label><input id="account" maxlength="180" required></div><div class="field"><label>Kategori kejadian</label><select id="category" required><option value="">Pilih kategori</option><option>Penipuan</option><option>Penyamaran identitas</option><option>Spam</option><option>Pelecehan atau ancaman</option><option>Akun diretas</option><option>Konten berbahaya</option><option>Lainnya</option></select></div><div class="field"><label>Kronologi dan alasan laporan</label><textarea id="reason" minlength="20" maxlength="5000" required placeholder="Jelaskan fakta kejadian secara akurat..."></textarea></div><div class="field"><label>Tautan bukti (opsional)</label><input id="evidence" type="url" maxlength="1000" placeholder="https://..."></div><div class="field"><label>Catatan internal</label><textarea id="notes" maxlength="2000" style="min-height:65px"></textarea></div><div class="actions"><button class="btn primary" id="saveBtn">SAVE REPORT</button><button class="btn" type="button" id="resetForm">RESET</button></div></form></section><section class="panel"><h3>REPORT HISTORY</h3><div class="toolbar"><input class="search" id="search" placeholder="Search reports..."><select class="search" id="filter"><option value="">All status</option><option value="draft">Draft</option><option value="ready">Ready</option><option value="submitted">Submitted</option><option value="review">Review</option><option value="resolved">Resolved</option><option value="rejected">Rejected</option></select></div><div id="records" class="records"><div class="empty">Memuat...</div></div></section></div></section>
 <section id="api" class="view"><div class="panel"><h3>LOCAL STORAGE / DEVICE DATA</h3><div class="stats"><div class="stat"><small>BACKEND</small><strong style="font-size:18px">NONE</strong><span>No server required</span></div><div class="stat"><small>SESSION</small><strong style="font-size:18px" id="sessionState">DEVICE</strong><span>Local only</span></div><div class="stat"><small>DATABASE</small><strong style="font-size:18px">LOCAL</strong><span>Browser storage</span></div><div class="stat"><small>CONNECTION</small><strong style="font-size:18px" id="apiState">CHECK</strong><span>Server response</span></div></div><p class="hint">Tidak ada server, API key, login, atau database cloud. Catatan tersimpan di penyimpanan browser perangkat ini.</p><div class="notice">API Center ini menampilkan status integrasi internal. BANIDO tidak mengakses API privat WhatsApp dan tidak dapat menjamin tindakan moderasi platform.</div><button class="btn" id="testApi">TEST CONNECTION</button></div></section>
 <section id="anime" class="view"><div class="anime-panel"><div><div class="eyebrow">VISUAL PRESET</div><h3>NIGHTSCAPE</h3><p>Suasana visual gelap dengan detail atmosferik untuk workspace BANIDO.</p></div></div><div class="panel" style="margin-top:14px"><h3>VISUAL PROFILE</h3><p class="hint">Dark atmosphere · neon accents · cinematic scenery · Orbitron / Share Tech Mono.</p></div></section>
-<section id="settings" class="view"><div class="panel"><h3>SECURITY & SESSION</h3><p>Data tersimpan di browser perangkat ini menggunakan localStorage. Tidak ada akun, server, atau sinkronisasi antarperangkat.</p><p class="hint">Jangan gunakan mode penyimpanan lokal pada perangkat bersama. Hapus data browser jika ingin membersihkan catatan.</p><div id="adminPanel" style="display:none;margin-top:18px"><h3>USER MANAGEMENT // ADMIN</h3><div id="userList" class="records">Memuat pengguna...</div></div><p class="hint">Catatan disimpan lokal di perangkat dan browser ini. Tidak ada server atau akun.</p></div></section><footer class="footer">BANIDO CONTROL NEXUS © 2026 · PRIVATE CASE DOCUMENTATION</footer></main></div>
+<section id="settings" class="view"><div class="panel"><h3>SECURITY & SESSION</h3><p>Data tersimpan di browser perangkat ini menggunakan localStorage. Tidak ada akun, server, atau sinkronisasi antarperangkat.</p><p class="hint">Jangan gunakan mode penyimpanan lokal pada perangkat bersama. Hapus data browser jika ingin membersihkan catatan.</p><div id="adminPanel" style="display:none;margin-top:18px"><h3>USER MANAGEMENT // ADMIN</h3><div id="userList" class="records">Memuat pengguna...</div></div><p class="hint">Catatan disimpan lokal di perangkat dan browser ini. Tidak ada server atau akun.</p></div></section><footer class="footer"><strong>BANIDO-C1NZ4</strong><span>DEVELOPED BY N4HM13R NODDEV WITH REÍNALD</span></footer></main></div>
 <script>
 const $=id=>document.getElementById(id);
 let reports=JSON.parse(localStorage.getItem('banido_reports_v1')||'[]');
