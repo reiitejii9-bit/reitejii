@@ -1,0 +1,1 @@
+Place the intro video in this folder with the exact filename `intro.mp4`. The app loads it from `/BANIDO/intro.mp4`.
