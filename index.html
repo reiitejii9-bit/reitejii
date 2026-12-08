@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BANIDO | REPORT CENTER</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050505;color:#eee;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px 15px;text-align:center;
+ background:linear-gradient(135deg,#180000,#050505);
+ border-bottom:1px solid #ff1515;
+}
+header h1{
+ color:#ff1717;letter-spacing:6px;
+ text-shadow:0 0 15px red;
+}
+header p{color:#888;font-size:12px}
+.container{max-width:600px;margin:25px auto;padding:15px}
+.panel{
+ background:#100909;border:1px solid #5b1010;
+ border-radius:12px;padding:20px;
+ box-shadow:0 0 15px #310000;
+}
+h2{color:#ff2929;font-size:17px}
+label{display:block;margin:15px 0 7px;color:#bbb}
+input,select,textarea{
+ width:100%;padding:13px;background:#080808;
+ border:1px solid #481414;border-radius:7px;
+ color:white;outline:none;
+}
+input:focus,textarea:focus,select:focus{
+ border-color:red;box-shadow:0 0 8px #700;
+}
+textarea{height:100px;resize:vertical}
+button{
+ width:100%;padding:14px;margin-top:18px;
+ background:#b00000;color:white;border:0;
+ border-radius:7px;font-weight:bold;
+ cursor:pointer;letter-spacing:2px;
+}
+button:hover{background:#f00;box-shadow:0 0 15px red}
+.status{
+ margin-top:20px;padding:13px;
+ background:#080808;border-left:3px solid red;
+ color:#aaa;font-size:13px;
+}
+.item{
+ padding:12px;margin-top:10px;
+ background:#090909;border:1px solid #321010;
+ border-radius:7px;font-size:13px;
+}
+.item strong{color:#ff3939}
+footer{text-align:center;color:#555;padding:25px;font-size:11px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BANIDO</h1>
+<p>REPORT CENTER // CONTROL PANEL</p>
+</header>
+
+<div class="container">
+<div class="panel">
+<h2>◈ BUAT LAPORAN</h2>
+
+<form id="reportForm">
+<label>Nomor WhatsApp</label>
+<input id="number" type="tel"
+placeholder="Contoh: 628xxxxxxxxxx" required>
+
+<label>Kategori laporan</label>
+<select id="category" required>
+<option value="">Pilih kategori</option>
+<option>Penyamaran identitas</option>
+<option>Penipuan</option>
+<option>Spam</option>
+<option>Pelecehan atau ancaman</option>
+<option>Akun diretas</option>
+<option>Lainnya</option>
+</select>
+
+<label>Deskripsi / Alasan</label>
+<textarea id="reason"
+placeholder="Jelaskan kejadian dan bukti yang tersedia..."
+required></textarea>
+
+<button type="submit">SIMPAN LAPORAN</button>
+</form>
+
+<div class="status" id="status">
+SYSTEM READY — Menunggu laporan.
+</div>
+</div>
+
+<div class="panel" style="margin-top:20px">
+<h2>◈ RIWAYAT LAPORAN</h2>
+<div id="history">
+<p style="color:#666">Belum ada laporan.</p>
+</div>
+</div>
+</div>
+
+<footer>
+BANIDO REPORT CENTER © 2026<br>
+USE RESPONSIBLY • OFFICIAL REPORTING
+</footer>
+
+<script>
+const form=document.getElementById("reportForm");
+const history=document.getElementById("history");
+const statusBox=document.getElementById("status");
+let reports=[];
+
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const number=document.getElementById("number").value.trim();
+ const category=document.getElementById("category").value;
+ const reason=document.getElementById("reason").value.trim();
+
+ if(!/^\+?[0-9]{8,16}$/.test(number)){
+  statusBox.textContent="ERROR: Format nomor tidak valid.";
+  return;
+ }
+
+ const report={
+  number,category,reason,
+  date:new Date().toLocaleString("id-ID"),
+  status:"TERSIMPAN — BELUM DIKIRIM"
+ };
+
+ reports.unshift(report);
+ history.innerHTML="";
+
+ reports.forEach(r=>{
+  const item=document.createElement("div");
+  item.className="item";
+
+  const title=document.createElement("strong");
+  title.textContent="REPORT • "+r.category;
+
+  const details=document.createElement("p");
+  details.textContent="Nomor: "+r.number+
+   "\nAlasan: "+r.reason+
+   "\nTanggal: "+r.date+
+   "\nStatus: "+r.status;
+
+  item.append(title,details);
+  history.appendChild(item);
+ });
+
+ statusBox.textContent="Laporan berhasil disimpan secara lokal.";
+ form.reset();
+});
+</script>
+
+</body>
+</html>
