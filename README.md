@@ -1,65 +1,76 @@
 # BANIDO — Control Nexus
 
-Dashboard dokumentasi laporan dengan navigasi sidebar, tema anime nightscape dari aset base, dan sistem akun multi-user.
+Dashboard dokumentasi laporan dengan navigasi sidebar, tema anime nightscape, dan sistem akun multi-user.
 
 ## Fitur
-- Pendaftaran publik: siapa saja dapat membuat akun.
-- Login per pengguna dengan sesi bearer token.
-- Password disimpan sebagai hash scrypt + salt acak; tidak disimpan sebagai teks biasa.
+- Pendaftaran publik dan login multi-user.
+- Password disimpan sebagai hash scrypt + salt acak.
 - Username unik, validasi input, dan pembatasan percobaan login/register.
-- Akun admin awal: username `ryztyl`, password `drstd77`.
 - Admin dapat melihat daftar pengguna dan mengaktifkan/menonaktifkan akun.
-- Setiap pengguna hanya dapat melihat, membuat, mengubah, dan menghapus catatan laporannya sendiri.
-- Penyimpanan pengguna dan laporan persisten di `data/users.json` dan `data/reports.json`.
-- Dashboard, Command Center, Reports & History, API Center, Anime Theme, dan Settings.
-- Responsive untuk desktop dan ponsel.
+- Setiap pengguna hanya dapat mengelola catatan laporannya sendiri.
+- Penyimpanan persisten pada volume `/app/data`.
+- Dashboard responsif untuk HP dan komputer.
+- Endpoint pemeriksaan server: `GET /healthz`.
 
-## Persyaratan
-- Node.js 20 atau lebih baru.
-- Tidak memerlukan dependency eksternal.
-
-## Menjalankan lokal
+## Jalankan lokal (Node.js 20+)
 ```bash
 npm start
 ```
-Buka http://127.0.0.1:3000. Gunakan login admin atau pilih **CREATE ACCOUNT** untuk mendaftar sebagai pengguna baru.
+Buka http://127.0.0.1:3000. Akun admin lokal pertama: `ryztyl` / `drstd77`. Pilih **CREATE ACCOUNT** untuk membuat akun pengguna biasa.
 
-## Kredensial admin untuk deployment
-Akun admin awal dibuat otomatis pada startup pertama jika belum ada. Untuk deployment publik, segera ganti password default melalui environment variable sebelum menjalankan server.
+## Publikasikan ke internet dengan VPS + Docker + HTTPS
 
-Linux/macOS:
-```bash
-BANIDO_ADMIN_USERNAME='admin-baru' BANIDO_ADMIN_PASSWORD='password-kuat-minimal-16-karakter' npm start
-```
+GitHub menyimpan kode, bukan menjalankan server. Agar BANIDO bisa dibuka publik 24 jam, siapkan VPS Linux yang aktif, domain milikmu, dan DNS domain yang mengarah ke IP publik VPS. Pastikan port TCP 80 dan 443 diizinkan oleh firewall VPS/provider.
 
-Windows PowerShell:
-```powershell
-$env:BANIDO_ADMIN_USERNAME='admin-baru'
-$env:BANIDO_ADMIN_PASSWORD='password-kuat-minimal-16-karakter'
-npm start
-```
+1. Install Docker Engine dan Docker Compose plugin pada VPS.
+2. Clone repositori:
+   ```bash
+   git clone https://github.com/reiitejii9-bit/reitejii.git
+   cd reitejii
+   ```
+3. Buat file konfigurasi:
+   ```bash
+   cp .env.example .env
+   nano .env
+   ```
+4. Ubah `DOMAIN` ke domain sungguhan milikmu. Ganti `BANIDO_ADMIN_PASSWORD` dengan password acak unik minimal 16 karakter. Jangan bagikan atau commit file `.env`.
+5. Jalankan:
+   ```bash
+   docker compose up -d --build
+   ```
+6. Periksa status:
+   ```bash
+   docker compose ps
+   docker compose logs -f app caddy
+   ```
+7. Buka `https://DOMAIN-MILIKMU`. Caddy akan meminta dan memperbarui sertifikat HTTPS otomatis setelah DNS dan port 80/443 benar.
 
-Jika akun admin sudah pernah dibuat, perubahan environment variable tidak akan mengubah password akun yang sudah tersimpan. Buat prosedur reset admin yang aman sebelum deployment jika dibutuhkan.
+Data akun dan laporan disimpan pada Docker volume `banido_data`, sehingga tetap ada saat container diperbarui. Backup volume secara berkala. Jangan hapus volume saat menjalankan pembaruan.
 
-## Catatan deployment publik
-- Server bind ke `127.0.0.1` secara default. Gunakan HTTPS reverse proxy sebelum akses internet.
-- Atur `HOST=127.0.0.1` di belakang reverse proxy; jangan expose port Node langsung ke internet.
-- Simpan folder `data/` pada persistent volume dan buat backup berkala.
-- Jangan commit `.env`, `data/users.json`, `data/reports.json`, token, atau bukti sensitif.
-- Sesi disimpan di memori server dan akan berakhir saat server restart atau setelah 12 jam.
-- Admin utama tidak dapat dinonaktifkan melalui panel pengguna.
-- Pendaftaran terbuka berarti siapa saja dapat membuat akun. Untuk produksi, pertimbangkan verifikasi email, CAPTCHA, kebijakan privasi, dan pemantauan penyalahgunaan.
-- BANIDO hanya membantu dokumentasi kejadian dan persiapan laporan faktual. Aplikasi tidak mengirim report massal, spam, atau laporan berulang otomatis, dan tidak menjamin tindakan moderasi platform.
+### Catatan admin
+- Pada deployment Docker pertama yang memakai volume data baru, akun admin dibuat dari `BANIDO_ADMIN_USERNAME` dan `BANIDO_ADMIN_PASSWORD` di `.env`.
+- Password admin wajib disetel dan minimal 16 karakter saat `NODE_ENV=production`.
+- Mengubah nilai di `.env` tidak mereset password akun yang sudah tersimpan di volume. Jangan menghapus volume produksi untuk mereset akun karena itu juga menghapus data pengguna/laporan.
+- Sesi login tersimpan di memori dan akan berakhir setelah server restart atau 12 jam.
+
+## Deploy tanpa domain?
+Untuk uji coba, jalankan lokal di komputer dengan Node.js. Jangan membuka port server langsung ke internet tanpa HTTPS dan pengamanan jaringan. Untuk publikasi, gunakan domain dan reverse proxy HTTPS seperti konfigurasi Caddy di atas.
 
 ## Endpoint API
-- `POST /api/register` — buat akun publik.
+- `POST /api/register` — buat akun.
 - `POST /api/login` — login.
 - `GET /api/me` — profil akun aktif.
 - `POST /api/logout` — akhiri sesi.
-- `GET/POST /api/reports` — baca/tambah catatan milik akun.
+- `GET/POST /api/reports` — baca/tambah catatan laporan milik akun.
 - `PATCH/DELETE /api/reports/:id` — ubah/hapus catatan milik akun.
 - `GET /api/admin/users` — daftar pengguna (admin).
-- `PATCH /api/admin/users/:id` — aktif/nonaktif akun (admin).
+- `PATCH /api/admin/users/:id` — aktif/nonaktif akun.
+- `GET /healthz` — health check.
+
+## Keamanan dan batasan
+- Gunakan HTTPS, password admin kuat, backup, dan persistent storage.
+- Pendaftaran terbuka berarti siapa saja dapat membuat akun. Untuk produksi, pertimbangkan verifikasi email, CAPTCHA, kebijakan privasi, dan pemantauan penyalahgunaan.
+- BANIDO membantu dokumentasi kejadian dan persiapan laporan faktual. Aplikasi tidak mengirim report massal, spam, atau laporan berulang otomatis, dan tidak menjamin tindakan moderasi platform.
 
 ## Struktur
 ```
@@ -67,8 +78,9 @@ Jika akun admin sudah pernah dibuat, perubahan environment variable tidak akan m
 ├── index.html
 ├── server.js
 ├── package.json
-├── .gitignore
-└── data/              # dibuat otomatis, jangan commit
-    ├── users.json
-    └── reports.json
+├── Dockerfile
+├── docker-compose.yml
+├── Caddyfile
+├── .env.example
+└── data/              # volume persisten saat Docker dijalankan
 ```
