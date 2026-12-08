@@ -166,24 +166,37 @@ let horrorAudio=null, masterGain=null;
 function startHorrorSound(){
  try{
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  if(!horrorAudio){horrorAudio=new AC();masterGain=horrorAudio.createGain();masterGain.gain.value=0.0001;masterGain.connect(horrorAudio.destination);
-   const low=horrorAudio.createOscillator(),sub=horrorAudio.createOscillator(),g=horrorAudio.createGain();
-   low.type='sawtooth';low.frequency.value=48;sub.type='sine';sub.frequency.value=36;g.gain.value=.18;
-   low.connect(g);sub.connect(g);g.connect(masterGain);low.start();sub.start();
-   const n=Math.floor(horrorAudio.sampleRate*2),buf=horrorAudio.createBuffer(1,n,horrorAudio.sampleRate),d=buf.getChannelData(0);
-   for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
-   const noise=horrorAudio.createBufferSource();noise.buffer=buf;noise.loop=true;
-   const filter=horrorAudio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=180;
-   const ng=horrorAudio.createGain();ng.gain.value=.035;noise.connect(filter);filter.connect(ng);ng.connect(masterGain);noise.start();
+  if(!horrorAudio){
+   horrorAudio=new AC();
+   masterGain=horrorAudio.createGain();masterGain.gain.value=.0001;masterGain.connect(horrorAudio.destination);
+   const makeVoice=(freq,type,vol,detune=0)=>{
+    const osc=horrorAudio.createOscillator(),gain=horrorAudio.createGain(),filter=horrorAudio.createBiquadFilter();
+    osc.type=type;osc.frequency.value=freq;osc.detune.value=detune;
+    filter.type='lowpass';filter.frequency.value=520;
+    gain.gain.value=vol;osc.connect(filter);filter.connect(gain);gain.connect(masterGain);osc.start();
+    return {osc,gain};
+   };
+   // Original cinematic dark ambient score: layered drone, minor chord and slow pulse.
+   makeVoice(55,'sine',.30);
+   makeVoice(82.41,'triangle',.12,-7);
+   makeVoice(110,'sawtooth',.035,5);
+   makeVoice(164.81,'triangle',.045);
+   makeVoice(220,'sine',.025,-4);
+   const pulse=makeVoice(41.2,'sine',.20);
+   const lfo=horrorAudio.createOscillator(),lfoGain=horrorAudio.createGain();
+   lfo.frequency.value=.16;lfoGain.gain.value=11;lfo.connect(lfoGain);lfoGain.connect(pulse.osc.frequency);lfo.start();
+   const shimmer=makeVoice(329.63,'sine',.012);
+   shimmer.osc.detune.setValueAtTime(-18,horrorAudio.currentTime);
   }
-  horrorAudio.resume();masterGain.gain.setTargetAtTime(.65,horrorAudio.currentTime,.4);
+  horrorAudio.resume();
+  masterGain.gain.setTargetAtTime(.72,horrorAudio.currentTime,.9);
  }catch(e){}
 }
 function stopHorrorSound(){if(masterGain&&horrorAudio)masterGain.gain.setTargetAtTime(.0001,horrorAudio.currentTime,.15)}
 let audioUnlocked=false;let acidoLoaded=false;
 function unlockAudio(){if(audioUnlocked)return;audioUnlocked=true;startHorrorSound();$('audioHint').textContent='AUDIO AKTIF';setTimeout(()=>$('audioHint')?.remove(),1800);document.removeEventListener('pointerdown',unlockAudio);document.removeEventListener('keydown',unlockAudio)}
 function playDashboardMusic(){const p=$('acidoPlayer');if(!p)return;p.src='https://open.spotify.com/embed/album/47VSbmVnuMFiaFv3ZiK0Ee?utm_source=generator&theme=0';acidoLoaded=true}
-function playIntro(){clearTimeout(introTimer);stopHorrorSound();dashboardMusic.pause();dashboardMusic.currentTime=0;$('introScreen').style.display='grid';$('app').style.display='none';$('introScreen').classList.remove('replay');void $('introScreen').offsetWidth;const v=$('introVideo');if(v){v.currentTime=0;v.play().catch(()=>{});v.onended=enterApp;introTimer=setTimeout(enterApp,180000);v.addEventListener('loadedmetadata',()=>{clearTimeout(introTimer);introTimer=setTimeout(enterApp,Math.max(30000,v.duration*1000+2500))},{once:true})}else introTimer=setTimeout(enterApp,30000)}
+function playIntro(){clearTimeout(introTimer);stopHorrorSound();$('introScreen').style.display='grid';$('app').style.display='none';$('introScreen').classList.remove('replay');void $('introScreen').offsetWidth;const v=$('introVideo');if(v){v.currentTime=0;v.play().catch(()=>{});v.onended=enterApp;introTimer=setTimeout(enterApp,180000);v.addEventListener('loadedmetadata',()=>{clearTimeout(introTimer);introTimer=setTimeout(enterApp,Math.max(30000,v.duration*1000+2500))},{once:true})}else introTimer=setTimeout(enterApp,30000)}
 document.addEventListener('pointerdown',unlockAudio,{once:true});document.addEventListener('keydown',unlockAudio,{once:true});
 window.addEventListener('pageshow',playIntro);
 stats();render();
