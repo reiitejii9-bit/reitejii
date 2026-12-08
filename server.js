@@ -37,6 +37,13 @@ const server=http.createServer(async(req,res)=>{try{
  const url=new URL(req.url,'http://localhost');
  if(req.method==='GET'&&url.pathname==='/healthz')return send(res,200,{ok:true,service:'BANIDO',database:'supabase'});
  if(req.method==='GET'&&!url.pathname.startsWith('/api/'))return staticFile(req,res);
+ if(req.method==='POST'&&url.pathname==='/api/guest-session'){
+  if(!rateLimit(req,'guest-session',30,60*60*1000))return send(res,429,{error:'Terlalu banyak sesi tamu dari jaringan ini. Coba lagi nanti.'});
+  const id=crypto.randomUUID().replace(/-/g,'').slice(0,16),username='guest_'+id,password=crypto.randomBytes(32).toString('hex');
+  const guest=await makeUser(username,password,'guest');const {data:created,error}=await db.from('users').insert(guest).select('*').single();dbError(error);
+  const token=crypto.randomBytes(32).toString('hex');sessions.set(token,{userId:created.id,expiresAt:Date.now()+SESSION_MS});
+  return send(res,201,{token,user:publicUser(created)});
+ }
  if(req.method==='POST'&&url.pathname==='/api/register'){
   if(!rateLimit(req,'register',8))return send(res,429,{error:'Terlalu banyak percobaan pendaftaran. Coba lagi nanti.'});
   const b=await body(req),username=clean(b.username,24),password=typeof b.password==='string'?b.password:'';
@@ -88,7 +95,7 @@ const server=http.createServer(async(req,res)=>{try{
  }
  if(req.method==='GET'&&url.pathname==='/api/admin/users'){
   if(current.role!=='admin')return send(res,403,{error:'Akses admin diperlukan.'});
-  const {data,error}=await db.from('users').select('*').order('created_at',{ascending:true});dbError(error);
+  const {data,error}=await db.from('users').select('*').neq('role','guest').order('created_at',{ascending:true});dbError(error);
   return send(res,200,{users:(data||[]).map(publicUser)});
  }
  const userMatch=url.pathname.match(/^\/api\/admin\/users\/([a-f0-9-]{36})$/i);
