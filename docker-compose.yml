@@ -8,8 +8,8 @@ services:
       PORT: 3000
       BANIDO_ADMIN_USERNAME: ${BANIDO_ADMIN_USERNAME:?Set BANIDO_ADMIN_USERNAME in .env}
       BANIDO_ADMIN_PASSWORD: ${BANIDO_ADMIN_PASSWORD:?Set BANIDO_ADMIN_PASSWORD in .env}
-    volumes:
-      - banido_data:/app/data
+      SUPABASE_URL: ${SUPABASE_URL:?Set SUPABASE_URL in .env}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:?Set SUPABASE_SERVICE_ROLE_KEY in .env}
     expose:
       - "3000"
 
@@ -31,6 +31,5 @@ services:
       - caddy_config:/config
 
 volumes:
-  banido_data:
   caddy_data:
   caddy_config:
