@@ -19,7 +19,7 @@ function hashPassword(password,salt){return new Promise((resolve,reject)=>crypto
 async function makeUser(username,password,role='user'){const salt=crypto.randomBytes(16).toString('hex');return {id:crypto.randomUUID(),username,usernameKey:username.toLowerCase(),salt,passwordHash:await hashPassword(password,salt),role,active:true,createdAt:new Date().toISOString()}}
 async function verifyPassword(user,password){const hash=await hashPassword(password,user.salt);const a=Buffer.from(hash,'hex'),b=Buffer.from(user.passwordHash,'hex');return a.length===b.length&&crypto.timingSafeEqual(a,b)}
 async function saveUsers(){await writeJson(USERS_FILE,[...users.values()])}
-async function init(){const loaded=readJson(USERS_FILE,[]);for(const u of loaded)if(u&&u.id&&u.usernameKey)users.set(u.id,u);let admin=[...users.values()].find(u=>u.usernameKey===ADMIN_USERNAME);if(!admin){admin=await makeUser(ADMIN_USERNAME,ADMIN_PASSWORD,'admin');users.set(admin.id,admin);await saveUsers()}else if(admin.role!=='admin'){admin.role='admin';await saveUsers()}if(!fs.existsSync(REPORTS_FILE))await writeJson(REPORTS_FILE,[])}
+async function init(){const loaded=readJson(USERS_FILE,[]);for(const u of loaded)if(u&&u.id&&u.usernameKey)users.set(u.id,u);let admin=[...users.values()].find(u=>u.usernameKey===ADMIN_USERNAME);if(!admin){admin=await makeUser(ADMIN_USERNAME,ADMIN_PASSWORD,'admin');users.set(admin.id,admin);await saveUsers()}else if(admin.role!=='admin'){admin.role='admin';await saveUsers()}if(!fs.existsSync(REPORTS_FILE))await writeJson(REPORTS_FILE,[]);const oldReports=reportRows();let migrated=false;for(const r of oldReports)if(!r.userId){r.userId=admin.id;migrated=true}if(migrated)await writeJson(REPORTS_FILE,oldReports)}
 function reportRows(){const rows=readJson(REPORTS_FILE,[]);return Array.isArray(rows)?rows:[]}
 function sessionUser(req){const h=req.headers.authorization||'';if(!h.startsWith('Bearer '))return null;const token=h.slice(7),s=sessions.get(token);if(!s)return null;if(s.expiresAt<Date.now()){sessions.delete(token);return null}const u=users.get(s.userId);return u&&u.active?{user:u,token}:null}
 function rateLimit(req,key,max=12,windowMs=15*60*1000){const ip=(req.headers['x-forwarded-for']||req.socket.remoteAddress||'unknown').toString().split(',')[0].trim(),id=key+':'+ip,now=Date.now(),old=limits.get(id)||{count:0,reset:now+windowMs};if(old.reset<now){old.count=0;old.reset=now+windowMs}old.count++;limits.set(id,old);return old.count<=max}
@@ -34,7 +34,7 @@ if(req.method==='POST'&&url.pathname==='/api/register'){
  if(!/^[a-zA-Z0-9_]{3,24}$/.test(username))return send(res,400,{error:'Username 3–24 karakter: huruf, angka, dan underscore.'});
  if(password.length<10||password.length>128)return send(res,400,{error:'Password harus 10–128 karakter.'});
  const key=username.toLowerCase();if([...users.values()].some(u=>u.usernameKey===key))return send(res,409,{error:'Username sudah digunakan.'});
- const user=await makeUser(username,password,'user');users.set(user.id,user);await saveUsers();
+ const user=await makeUser(username,password,'user');if([...users.values()].some(u=>u.usernameKey===key))return send(res,409,{error:'Username sudah digunakan.'});users.set(user.id,user);await saveUsers();
  const token=crypto.randomBytes(32).toString('hex');sessions.set(token,{userId:user.id,expiresAt:Date.now()+SESSION_MS});
  return send(res,201,{token,user:publicUser(user)});
 }
