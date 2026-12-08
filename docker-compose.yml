@@ -1,0 +1,36 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      BANIDO_ADMIN_USERNAME: ${BANIDO_ADMIN_USERNAME:?Set BANIDO_ADMIN_USERNAME in .env}
+      BANIDO_ADMIN_PASSWORD: ${BANIDO_ADMIN_PASSWORD:?Set BANIDO_ADMIN_PASSWORD in .env}
+    volumes:
+      - banido_data:/app/data
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  banido_data:
+  caddy_data:
+  caddy_config:
