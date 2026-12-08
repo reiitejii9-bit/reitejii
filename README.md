@@ -1,86 +1,60 @@
 # BANIDO — Control Nexus
 
-Dashboard dokumentasi laporan dengan navigasi sidebar, tema anime nightscape, dan sistem akun multi-user.
+Dashboard dokumentasi kasus multi-user. Penyimpanan akun dan laporan menggunakan Supabase PostgreSQL; password di-hash di server menggunakan scrypt.
 
 ## Fitur
-- Pendaftaran publik dan login multi-user.
-- Password disimpan sebagai hash scrypt + salt acak.
-- Username unik, validasi input, dan pembatasan percobaan login/register.
-- Admin dapat melihat daftar pengguna dan mengaktifkan/menonaktifkan akun.
-- Setiap pengguna hanya dapat mengelola catatan laporannya sendiri.
-- Penyimpanan persisten pada volume `/app/data`.
-- Dashboard responsif untuk HP dan komputer.
+- Registrasi publik dan login multi-user.
+- Username unik dan password hash + salt acak.
+- Admin dapat melihat pengguna dan mengaktifkan/menonaktifkan akun.
+- Setiap pengguna hanya dapat melihat dan mengelola laporan miliknya.
+- Supabase PostgreSQL untuk penyimpanan persisten.
 - Endpoint pemeriksaan server: `GET /healthz`.
 
+## 1. Siapkan Supabase (gratis sesuai kuota paket)
+1. Buat project di https://supabase.com/.
+2. Buka **SQL Editor** pada project.
+3. Buka file `supabase/schema.sql` dari repositori ini, salin seluruh isinya, lalu jalankan di SQL Editor.
+4. Buka **Project Settings → API**. Salin **Project URL** dan **service_role secret key** (pada UI baru bisa bernama secret key).
+5. Jangan pernah menaruh service role key di `index.html`, GitHub, atau membagikannya. Key ini hanya untuk environment variable server.
+
+## 2. Deploy backend ke Render
+1. Buat akun di https://render.com/ dan hubungkan GitHub.
+2. Buat **New → Web Service**, pilih repo `reiitejii9-bit/reitejii`.
+3. Pilih runtime **Docker** (repo menyediakan Dockerfile).
+4. Tambahkan environment variables:
+   - `NODE_ENV` = `production`
+   - `HOST` = `0.0.0.0`
+   - `PORT` = `3000`
+   - `BANIDO_ADMIN_USERNAME` = `ryztyl`
+   - `BANIDO_ADMIN_PASSWORD` = password unik acak minimal 16 karakter
+   - `SUPABASE_URL` = Project URL dari Supabase
+   - `SUPABASE_SERVICE_ROLE_KEY` = service role secret key dari Supabase
+5. Deploy. Render akan memberikan alamat `onrender.com`.
+
+Jangan menambahkan service_role key ke file yang di-commit. Simpan hanya di Environment pada dashboard hosting.
+
 ## Jalankan lokal (Node.js 20+)
+Salin `.env.example` menjadi `.env`, isi variabel Supabase dan password admin, lalu:
 ```bash
+npm install
 npm start
-```
-Buka http://127.0.0.1:3000. Akun admin lokal pertama: `ryztyl` / `drstd77`. Pilih **CREATE ACCOUNT** untuk membuat akun pengguna biasa.
+``
+Buka http://127.0.0.1:3000.
 
-## Publikasikan ke internet dengan VPS + Docker + HTTPS
-
-GitHub menyimpan kode, bukan menjalankan server. Agar BANIDO bisa dibuka publik 24 jam, siapkan VPS Linux yang aktif, domain milikmu, dan DNS domain yang mengarah ke IP publik VPS. Pastikan port TCP 80 dan 443 diizinkan oleh firewall VPS/provider.
-
-1. Install Docker Engine dan Docker Compose plugin pada VPS.
-2. Clone repositori:
-   ```bash
-   git clone https://github.com/reiitejii9-bit/reitejii.git
-   cd reitejii
-   ```
-3. Buat file konfigurasi:
-   ```bash
-   cp .env.example .env
-   nano .env
-   ```
-4. Ubah `DOMAIN` ke domain sungguhan milikmu. Ganti `BANIDO_ADMIN_PASSWORD` dengan password acak unik minimal 16 karakter. Jangan bagikan atau commit file `.env`.
-5. Jalankan:
-   ```bash
-   docker compose up -d --build
-   ```
-6. Periksa status:
-   ```bash
-   docker compose ps
-   docker compose logs -f app caddy
-   ```
-7. Buka `https://DOMAIN-MILIKMU`. Caddy akan meminta dan memperbarui sertifikat HTTPS otomatis setelah DNS dan port 80/443 benar.
-
-Data akun dan laporan disimpan pada Docker volume `banido_data`, sehingga tetap ada saat container diperbarui. Backup volume secara berkala. Jangan hapus volume saat menjalankan pembaruan.
-
-### Catatan admin
-- Pada deployment Docker pertama yang memakai volume data baru, akun admin dibuat dari `BANIDO_ADMIN_USERNAME` dan `BANIDO_ADMIN_PASSWORD` di `.env`.
-- Password admin wajib disetel dan minimal 16 karakter saat `NODE_ENV=production`.
-- Mengubah nilai di `.env` tidak mereset password akun yang sudah tersimpan di volume. Jangan menghapus volume produksi untuk mereset akun karena itu juga menghapus data pengguna/laporan.
-- Sesi login tersimpan di memori dan akan berakhir setelah server restart atau 12 jam.
-
-## Deploy tanpa domain?
-Untuk uji coba, jalankan lokal di komputer dengan Node.js. Jangan membuka port server langsung ke internet tanpa HTTPS dan pengamanan jaringan. Untuk publikasi, gunakan domain dan reverse proxy HTTPS seperti konfigurasi Caddy di atas.
+## Catatan penting
+- Saat startup pertama, server membuat akun admin dari `BANIDO_ADMIN_USERNAME` dan `BANIDO_ADMIN_PASSWORD`. Jika username itu sudah ada, role-nya dipastikan admin dan password yang sudah tersimpan tidak di-reset.
+- Sesi berada di memori server selama 12 jam dan berakhir ketika server restart.
+- Paket hosting gratis dapat membuat service tidur. Database tetap berada di Supabase.
+- File `data/users.json` dan `data/reports.json` versi lama tidak otomatis dipindahkan. Jika ada data lama yang perlu dipertahankan, ekspor dan migrasikan secara terpisah sebelum menghapus penyimpanan lama.
+- Aktifkan backup sesuai kebutuhan dan jangan bagikan secret key.
 
 ## Endpoint API
-- `POST /api/register` — buat akun.
-- `POST /api/login` — login.
-- `GET /api/me` — profil akun aktif.
-- `POST /api/logout` — akhiri sesi.
-- `GET/POST /api/reports` — baca/tambah catatan laporan milik akun.
-- `PATCH/DELETE /api/reports/:id` — ubah/hapus catatan milik akun.
-- `GET /api/admin/users` — daftar pengguna (admin).
-- `PATCH /api/admin/users/:id` — aktif/nonaktif akun.
-- `GET /healthz` — health check.
+- `POST /api/register`, `POST /api/login`
+- `GET /api/me`, `POST /api/logout`
+- `GET/POST /api/reports`
+- `PATCH/DELETE /api/reports/:id`
+- `GET /api/admin/users`
+- `PATCH /api/admin/users/:id`
+- `GET /healthz`
 
-## Keamanan dan batasan
-- Gunakan HTTPS, password admin kuat, backup, dan persistent storage.
-- Pendaftaran terbuka berarti siapa saja dapat membuat akun. Untuk produksi, pertimbangkan verifikasi email, CAPTCHA, kebijakan privasi, dan pemantauan penyalahgunaan.
-- BANIDO membantu dokumentasi kejadian dan persiapan laporan faktual. Aplikasi tidak mengirim report massal, spam, atau laporan berulang otomatis, dan tidak menjamin tindakan moderasi platform.
-
-## Struktur
-```
-.
-├── index.html
-├── server.js
-├── package.json
-├── Dockerfile
-├── docker-compose.yml
-├── Caddyfile
-├── .env.example
-└── data/              # volume persisten saat Docker dijalankan
-```
+BANIDO membantu dokumentasi kejadian dan persiapan laporan faktual. Aplikasi tidak mengirim laporan massal, spam, atau laporan berulang otomatis, dan tidak menjamin tindakan moderasi platform.
