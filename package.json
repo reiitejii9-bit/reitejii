@@ -1,11 +1,14 @@
 {
   "name": "banido-report-center",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Private case documentation and responsible reporting dashboard",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0"
   },
   "engines": {
     "node": ">=20"
