@@ -1,9 +1,9 @@
 'use strict';
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const ROOT=__dirname,DATA_DIR=path.join(ROOT,'data'),REPORTS_FILE=path.join(DATA_DIR,'reports.json'),USERS_FILE=path.join(DATA_DIR,'users.json');
-const PORT=Number(process.env.PORT||3000),HOST=process.env.HOST||'127.0.0.1';
+const PORT=Number(process.env.PORT||3000),HOST=process.env.HOST||'0.0.0.0';
 const ADMIN_USERNAME=(process.env.BANIDO_ADMIN_USERNAME||'ryztyl').trim().toLowerCase();
-const ADMIN_PASSWORD=process.env.BANIDO_ADMIN_PASSWORD||'drstd77';
+const ADMIN_PASSWORD=process.env.BANIDO_ADMIN_PASSWORD||(process.env.NODE_ENV==='production'?'':'drstd77');
 const SESSION_MS=12*60*60*1000,users=new Map(),sessions=new Map(),limits=new Map();let writes=Promise.resolve();
 const statuses=new Set(['draft','ready','submitted','review','resolved','rejected']);
 const categories=new Set(['Penipuan','Penyamaran identitas','Spam','Pelecehan atau ancaman','Akun diretas','Konten berbahaya','Lainnya']);
@@ -19,7 +19,7 @@ function hashPassword(password,salt){return new Promise((resolve,reject)=>crypto
 async function makeUser(username,password,role='user'){const salt=crypto.randomBytes(16).toString('hex');return {id:crypto.randomUUID(),username,usernameKey:username.toLowerCase(),salt,passwordHash:await hashPassword(password,salt),role,active:true,createdAt:new Date().toISOString()}}
 async function verifyPassword(user,password){const hash=await hashPassword(password,user.salt);const a=Buffer.from(hash,'hex'),b=Buffer.from(user.passwordHash,'hex');return a.length===b.length&&crypto.timingSafeEqual(a,b)}
 async function saveUsers(){await writeJson(USERS_FILE,[...users.values()])}
-async function init(){const loaded=readJson(USERS_FILE,[]);for(const u of loaded)if(u&&u.id&&u.usernameKey)users.set(u.id,u);let admin=[...users.values()].find(u=>u.usernameKey===ADMIN_USERNAME);if(!admin){admin=await makeUser(ADMIN_USERNAME,ADMIN_PASSWORD,'admin');users.set(admin.id,admin);await saveUsers()}else if(admin.role!=='admin'){admin.role='admin';await saveUsers()}if(!fs.existsSync(REPORTS_FILE))await writeJson(REPORTS_FILE,[]);const oldReports=reportRows();let migrated=false;for(const r of oldReports)if(!r.userId){r.userId=admin.id;migrated=true}if(migrated)await writeJson(REPORTS_FILE,oldReports)}
+async function init(){if(process.env.NODE_ENV==='production'&&(!ADMIN_PASSWORD||ADMIN_PASSWORD.length<16))throw Error('Set BANIDO_ADMIN_PASSWORD to at least 16 characters before production startup.');const loaded=readJson(USERS_FILE,[]);for(const u of loaded)if(u&&u.id&&u.usernameKey)users.set(u.id,u);let admin=[...users.values()].find(u=>u.usernameKey===ADMIN_USERNAME);if(!admin){admin=await makeUser(ADMIN_USERNAME,ADMIN_PASSWORD,'admin');users.set(admin.id,admin);await saveUsers()}else if(admin.role!=='admin'){admin.role='admin';await saveUsers()}if(!fs.existsSync(REPORTS_FILE))await writeJson(REPORTS_FILE,[]);const oldReports=reportRows();let migrated=false;for(const r of oldReports)if(!r.userId){r.userId=admin.id;migrated=true}if(migrated)await writeJson(REPORTS_FILE,oldReports)}
 function reportRows(){const rows=readJson(REPORTS_FILE,[]);return Array.isArray(rows)?rows:[]}
 function sessionUser(req){const h=req.headers.authorization||'';if(!h.startsWith('Bearer '))return null;const token=h.slice(7),s=sessions.get(token);if(!s)return null;if(s.expiresAt<Date.now()){sessions.delete(token);return null}const u=users.get(s.userId);return u&&u.active?{user:u,token}:null}
 function rateLimit(req,key,max=12,windowMs=15*60*1000){const ip=(req.headers['x-forwarded-for']||req.socket.remoteAddress||'unknown').toString().split(',')[0].trim(),id=key+':'+ip,now=Date.now(),old=limits.get(id)||{count:0,reset:now+windowMs};if(old.reset<now){old.count=0;old.reset=now+windowMs}old.count++;limits.set(id,old);return old.count<=max}
@@ -27,6 +27,7 @@ function publicUser(u){return {id:u.id,username:u.username,role:u.role,active:u.
 function staticFile(req,res){let pathname;try{pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname)}catch{return send(res,400,{error:'URL tidak valid.'})}const rel=pathname==='/'?'index.html':pathname.replace(/^\/+/,''),target=path.resolve(ROOT,rel);if(!target.startsWith(ROOT+path.sep)||!fs.existsSync(target)||!fs.statSync(target).isFile()){res.writeHead(404);return res.end('Not found')}res.writeHead(200,{'Content-Type':mime[path.extname(target)]||'application/octet-stream','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self' data: https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"});fs.createReadStream(target).pipe(res)}
 const server=http.createServer(async(req,res)=>{try{
 const url=new URL(req.url,'http://localhost');
+if(req.method==='GET'&&url.pathname==='/healthz')return send(res,200,{ok:true,service:'BANIDO'});
 if(req.method==='GET'&&!url.pathname.startsWith('/api/'))return staticFile(req,res);
 if(req.method==='POST'&&url.pathname==='/api/register'){
  if(!rateLimit(req,'register',8))return send(res,429,{error:'Terlalu banyak percobaan pendaftaran. Coba lagi nanti.'});
