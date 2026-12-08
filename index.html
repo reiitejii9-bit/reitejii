@@ -195,10 +195,10 @@ function startHorrorSound(){
 }
 function stopHorrorSound(){if(masterGain&&horrorAudio)masterGain.gain.setTargetAtTime(.0001,horrorAudio.currentTime,.15)}
 let audioUnlocked=false;let acidoLoaded=false;
-function unlockAudio(){if(audioUnlocked)return;audioUnlocked=true;const music=$('introMusic');if(music){music.volume=.88;music.onended=enterApp;music.play().catch(()=>{$('audioHint').textContent='AUDIO OTOMATIS DIBLOKIR BROWSER'})}$('audioHint').textContent='AUDIO AKTIF';setTimeout(()=>$('audioHint')?.remove(),1800);document.removeEventListener('pointerdown',unlockAudio);document.removeEventListener('keydown',unlockAudio)}
+function unlockAudio(){if(audioUnlocked)return;const music=$('introMusic');if(!music)return;music.volume=.88;music.onended=enterApp;const attempt=music.play();if(attempt&&typeof attempt.then==='function'){attempt.then(()=>{audioUnlocked=true;$('audioHint').textContent='AUDIO AKTIF';setTimeout(()=>$('audioHint')?.remove(),1800);document.removeEventListener('pointerdown',unlockAudio);document.removeEventListener('keydown',unlockAudio)}).catch(()=>{$('audioHint').textContent='SENTUH LAYAR SEKALI LAGI UNTUK MEMUTAR MUSIK'})}else{audioUnlocked=true;document.removeEventListener('pointerdown',unlockAudio);document.removeEventListener('keydown',unlockAudio)}}
 function playDashboardMusic(){const music=$('introMusic');if(music){music.pause();music.currentTime=0}}
 function playIntro(){clearTimeout(introTimer);stopHorrorSound();const music=$('introMusic');if(music){music.pause();music.currentTime=0;music.volume=.88;music.onended=enterApp;music.play().catch(()=>{$('audioHint').textContent='BROWSER MEMBLOKIR AUTOPLAY AUDIO'})}$('introScreen').style.display='grid';$('app').style.display='none';$('introScreen').classList.remove('replay');void $('introScreen').offsetWidth;const v=$('introVideo');if(v){v.loop=true;v.onended=null;v.currentTime=0;v.play().catch(()=>{})}}
-document.addEventListener('pointerdown',unlockAudio,{once:true});document.addEventListener('keydown',unlockAudio,{once:true});
+document.addEventListener('pointerdown',unlockAudio);document.addEventListener('keydown',unlockAudio);
 window.addEventListener('pageshow',playIntro);
 stats();render();
 </script></body></html>
