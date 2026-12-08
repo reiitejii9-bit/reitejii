@@ -10,7 +10,7 @@ const SUPABASE_URL=process.env.SUPABASE_URL||'',SUPABASE_SERVICE_ROLE_KEY=proces
 const db=createClient(SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 const statuses=new Set(['draft','ready','submitted','review','resolved','rejected']);
 const categories=new Set(['Penipuan','Penyamaran identitas','Spam','Pelecehan atau ancaman','Akun diretas','Konten berbahaya','Lainnya']);
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.ico':'image/x-icon'};
+const mime={'.mp4':'video/mp4','.webm':'video/webm','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.ico':'image/x-icon'};
 function send(res,code,data){res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer'});res.end(JSON.stringify(data))}
 function body(req){return new Promise((resolve,reject)=>{let raw='';req.on('data',c=>{raw+=c;if(raw.length>1048576){reject(Error('Payload terlalu besar.'));req.destroy()}});req.on('end',()=>{try{resolve(raw?JSON.parse(raw):{})}catch{reject(Error('JSON tidak valid.'))}});req.on('error',reject)})}
 function clean(v,n){return typeof v==='string'?v.trim().slice(0,n):''}
