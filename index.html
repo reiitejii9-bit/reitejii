@@ -173,7 +173,7 @@ $('records').onchange=e=>{const id=e.target.dataset.status;if(id){const r=report
 $('testApi').onclick=()=>{$('apiState').textContent='LOCAL';toast('MODE OFFLINE — TIDAK PERLU SERVER')};
 function enterApp(){const v=$('introVideo');if(v){v.onended=null;v.pause()}$('introScreen').style.display='none';$('app').style.display='block';$('connection').textContent='● LOCAL MODE';$('userBadge').textContent='ON-DEVICE';$('apiState').textContent='LOCAL';$('sessionState').textContent='DEVICE';stats();render()}
 let audioUnlocked=false;
-function unlockIntroAudio(){const v=$('introVideo');if(!v||audioUnlocked)return;v.muted=false;v.volume=1;v.play().then(()=>{audioUnlocked=true;document.removeEventListener('pointerdown',unlockIntroAudio);document.removeEventListener('keydown',unlockIntroAudio)}).catch(()=>{})}
+function unlockIntroAudio(){const v=$('introVideo');if(!v||audioUnlocked)return;const screen=$('introScreen');try{if(!document.fullscreenElement&&screen&&screen.requestFullscreen){const p=screen.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}}catch(e){}v.muted=false;v.volume=1;v.play().then(()=>{audioUnlocked=true;document.removeEventListener('pointerdown',unlockIntroAudio);document.removeEventListener('keydown',unlockIntroAudio)}).catch(()=>{})}
 function playIntro(){const v=$('introVideo');$('introScreen').style.display='block';$('app').style.display='none';if(v){audioUnlocked=false;v.loop=false;v.muted=true;v.volume=1;v.onended=enterApp;v.currentTime=0;v.play().catch(()=>{})}}
 document.addEventListener('pointerdown',unlockIntroAudio);document.addEventListener('keydown',unlockIntroAudio);window.addEventListener('pageshow',playIntro);playIntro();
 </script></body></html>
