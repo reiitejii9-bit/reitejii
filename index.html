@@ -141,9 +141,10 @@ body{background:radial-gradient(ellipse at 50% 0%,#ff244d 0%,#b5092d 42%,#3b0618
 .intro-audio-hint{z-index:6!important;color:#ffc0cb!important;text-shadow:0 1px 4px #35000e!important;font-weight:700!important}
 .intro-screen .intro-video-window{border:0!important;box-shadow:none!important;background:#000!important;filter:none!important}
 @media(max-width:600px){.intro-mark{font-size:10px!important;left:10px!important;bottom:14px!important;letter-spacing:2px!important}.intro-bottomline{font-size:8px!important;letter-spacing:.22em!important}}
+
+#introScreen.intro-screen{position:fixed;inset:0;z-index:9999;display:block;padding:0;margin:0;background:#000;overflow:hidden}#introScreen #introVideo{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;background:#000;border:0;box-shadow:none;filter:none;transform:none;animation:none}
 </style></head><body>
-<section id="introScreen" class="intro-screen cinematic-intro" aria-label="BANIDO intro">
-<div class="intro-scene intro-artwork"><img class="intro-frame-image" src="https://www.dropbox.com/scl/fi/s1xmimi3go8r73rigtqn0/IMG_20261209_002712.jpg?rlkey=2lmyalrsq8mcj3xlj8fv7nyu5&amp;raw=1" alt="BANIDO intro frame"><video id="introVideo" class="intro-video-window" autoplay muted playsinline preload="auto" poster="assets/banido-intro.webp"><source src="https://www.dropbox.com/scl/fi/obtld97qn6c3oyw3at9k0/lv_0_20261209172027.mp4?rlkey=2fg42aiz2x3jio8s34vbnbnkg&raw=1" type="video/mp4"></video><div class="art-vignette"></div><div class="art-pulse"></div><div class="art-glitch"></div><div class="art-scan"></div></div><div class="intro-mark">BANIDO // N4HM13R NODDEV</div><div class="intro-bottomline">A NEW CASE BEGINS</div><div class="intro-audio-hint" id="audioHint">SENTUH LAYAR SEKALI UNTUK MENGAKTIFKAN AUDIO</div></section>
+<section id="introScreen" class="intro-screen" aria-label="Intro video BANIDO"><video id="introVideo" autoplay muted playsinline preload="auto"><source src="https://www.dropbox.com/scl/fi/obtld97qn6c3oyw3at9k0/lv_0_20261209172027.mp4?rlkey=2fg42aiz2x3jio8s34vbnbnkg&raw=1" type="video/mp4"></video></section>
 <div id="app" class="app"><aside class="sidebar"><div class="brand"><div class="sigil">B</div><div><h1>BANIDO</h1><small>CONTROL NEXUS // v3.0</small></div></div><div class="nav-label">MAIN MENU</div><nav class="nav"><button class="active" data-view="dashboard">◈ &nbsp; Dashboard</button><button data-view="command">⌘ &nbsp; Command Center</button><button data-view="reports">▤ &nbsp; Reports & History</button><button data-view="api">⌁ &nbsp; API Center</button><button data-view="anime">✦ &nbsp; Visual Theme</button></nav><div class="side-bottom">SYSTEM STATUS: <span style="color:var(--neon)">ONLINE</span><br>ON-DEVICE CASE NOTES</div></aside>
 <main class="main"><header class="topbar"><div><h2 id="pageTitle">DASHBOARD</h2><p>Control Nexus / Secure workspace</p></div><div class="top-actions"><span class="pill" id="connection">● LOCAL MODE</span><span class="pill" id="userBadge">USER</span><span class="pill">OFFLINE MODE</span></div></header>
 <section id="dashboard" class="view active"><div class="hero"><div><div class="eyebrow">WELCOME TO BANIDO</div><h1>CONTROL NEXUS</h1><p>Pilih direktori fitur untuk memulai. Semua catatan tersimpan di perangkat ini.</p><button class="btn primary" data-go="command">OPEN COMMAND CENTER</button><div class="developer-credit">DEVELOPER <span>N4HM13R NODDEV</span> <i>WITH</i> <span>REÍNALD</span></div></div></div><div class="panel acido-panel"><div class="acido-head"><div><div class="eyebrow">BANIDO INFORMATION</div><h3>GET ALL INFORMATION</h3><p class="hint">Dapatkan informasi dan pembaruan BANIDO melalui Telegram.</p><a class="btn primary" href="https://t.me/ryztyl" target="_blank" rel="noopener noreferrer">OPEN TELEGRAM · t.me/ryztyl</a></div></div></div><div class="stats"><div class="stat"><small>TOTAL REPORTS</small><strong id="total">0</strong><span>Semua catatan tersimpan</span></div><div class="stat"><small>DRAFTS</small><strong id="drafts">0</strong><span>Belum siap dikirim</span></div><div class="stat"><small>READY</small><strong id="ready">0</strong><span>Perlu dikirim manual</span></div><div class="stat"><small>IN REVIEW</small><strong id="reviewed">0</strong><span>Ditinjau / selesai</span></div></div><div class="feature-directory"><div class="feature-heading"><div class="eyebrow">BANIDO MODULES</div><h3>ALL FEATURES</h3><p class="hint">Pilih salah satu kotak fitur untuk membukanya.</p></div><div class="tiles feature-grid"><button class="tile feature-card" data-go="dashboard"><span class="feature-icon">◈</span><b>DASHBOARD</b><span>Ringkasan sistem dan statistik utama.</span></button><button class="tile feature-card" data-go="command"><span class="feature-icon">⌘</span><b>COMMAND CENTER</b><span>Buka direktori perintah dan modul BANIDO.</span></button><button class="tile feature-card" data-go="reports"><span class="feature-icon">▤</span><b>REPORT MANAGER</b><span>Buat, cari, edit, dan kelola catatan laporan.</span></button><button class="tile feature-card" data-go="api"><span class="feature-icon">⌁</span><b>API CENTER</b><span>Lihat status penyimpanan dan data perangkat.</span></button><button class="tile feature-card" data-go="anime"><span class="feature-icon">✦</span><b>VISUAL THEME</b><span>Atur suasana visual workspace BANIDO.</span></button><button class="tile feature-card" data-go="settings"><span class="feature-icon">⚙</span><b>SECURITY SETTINGS</b><span>Informasi sesi dan keamanan penyimpanan lokal.</span></button></div></div></section>
@@ -170,55 +171,9 @@ $('search').oninput=render;$('filter').onchange=render;
 $('records').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=reports.find(x=>x.id===(b.dataset.edit||b.dataset.delete));if(!r)return;if(b.dataset.edit){$('editId').value=r.id;['platform','account','category','reason','evidence','mt','notes'].forEach(k=>$(k).value=r[k]||'');$('saveBtn').textContent='UPDATE REPORT';return}if(b.dataset.delete&&confirm('Hapus catatan ini?')){reports=reports.filter(x=>x.id!==r.id);save();toast('CATATAN DIHAPUS')}};
 $('records').onchange=e=>{const id=e.target.dataset.status;if(id){const r=reports.find(x=>x.id===id);if(r){r.status=e.target.value;r.updatedAt=new Date().toISOString();save();toast('STATUS DIPERBARUI')}}};
 $('testApi').onclick=()=>{$('apiState').textContent='LOCAL';toast('MODE OFFLINE — TIDAK PERLU SERVER')};
-function enterApp(){clearTimeout(introTimer);stopHorrorSound();const v=$('introVideo');if(v){v.onended=null;v.pause();v.currentTime=0} $('introScreen').style.display='none';$('app').style.display='block';$('connection').textContent='● LOCAL MODE';$('userBadge').textContent='ON-DEVICE';$('apiState').textContent='LOCAL';$('sessionState').textContent='DEVICE';stats();render()}
-let introTimer;
-let horrorAudio=null, masterGain=null;
-function startHorrorSound(){}
-function stopHorrorSound(){}
+function enterApp(){const v=$('introVideo');if(v){v.onended=null;v.pause()}$('introScreen').style.display='none';$('app').style.display='block';$('connection').textContent='● LOCAL MODE';$('userBadge').textContent='ON-DEVICE';$('apiState').textContent='LOCAL';$('sessionState').textContent='DEVICE';stats();render()}
 let audioUnlocked=false;
-function unlockAudio(){const v=$('introVideo');if(!v||audioUnlocked)return;v.muted=false;v.volume=1;v.play().then(()=>{audioUnlocked=true;$('audioHint').textContent='AUDIO AKTIF';setTimeout(()=>$('audioHint')?.remove(),1800);document.removeEventListener('pointerdown',unlockAudio);document.removeEventListener('keydown',unlockAudio)}).catch(()=>{$('audioHint').textContent='SENTUH LAYAR UNTUK MEMUTAR INTRO DENGAN SUARA'})}
-function playDashboardMusic(){}
-function playIntro(){clearTimeout(introTimer);stopHorrorSound();$('introScreen').style.display='grid';$('app').style.display='none';$('introScreen').classList.remove('replay');void $('introScreen').offsetWidth;const v=$('introVideo');if(v){audioUnlocked=false;v.loop=false;v.muted=true;v.volume=1;v.onended=enterApp;v.currentTime=0;v.play().catch(()=>{$('audioHint').textContent='SENTUH LAYAR UNTUK MEMULAI INTRO'})}}
-document.addEventListener('pointerdown',unlockAudio);document.addEventListener('keydown',unlockAudio);
-window.addEventListener('pageshow',playIntro);
-playDashboardMusic()}
-let introTimer;
-let horrorAudio=null, masterGain=null;
-function startHorrorSound(){
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  if(!horrorAudio){
-   horrorAudio=new AC();
-   masterGain=horrorAudio.createGain();masterGain.gain.value=.0001;masterGain.connect(horrorAudio.destination);
-   const makeVoice=(freq,type,vol,detune=0)=>{
-    const osc=horrorAudio.createOscillator(),gain=horrorAudio.createGain(),filter=horrorAudio.createBiquadFilter();
-    osc.type=type;osc.frequency.value=freq;osc.detune.value=detune;
-    filter.type='lowpass';filter.frequency.value=520;
-    gain.gain.value=vol;osc.connect(filter);filter.connect(gain);gain.connect(masterGain);osc.start();
-    return {osc,gain};
-   };
-   // Original cinematic dark ambient score: layered drone, minor chord and slow pulse.
-   makeVoice(55,'sine',.30);
-   makeVoice(82.41,'triangle',.12,-7);
-   makeVoice(110,'sawtooth',.035,5);
-   makeVoice(164.81,'triangle',.045);
-   makeVoice(220,'sine',.025,-4);
-   const pulse=makeVoice(41.2,'sine',.20);
-   const lfo=horrorAudio.createOscillator(),lfoGain=horrorAudio.createGain();
-   lfo.frequency.value=.16;lfoGain.gain.value=11;lfo.connect(lfoGain);lfoGain.connect(pulse.osc.frequency);lfo.start();
-   const shimmer=makeVoice(329.63,'sine',.012);
-   shimmer.osc.detune.setValueAtTime(-18,horrorAudio.currentTime);
-  }
-  horrorAudio.resume();
-  masterGain.gain.setTargetAtTime(.72,horrorAudio.currentTime,.9);
- }catch(e){}
-}
-function stopHorrorSound(){if(masterGain&&horrorAudio)masterGain.gain.setTargetAtTime(.0001,horrorAudio.currentTime,.15)}
-let audioUnlocked=false;let acidoLoaded=false;
-function unlockAudio(){if(audioUnlocked)return;const music=$('introMusic');if(!music)return;music.volume=.88;music.onended=enterApp;const attempt=music.play();if(attempt&&typeof attempt.then==='function'){attempt.then(()=>{audioUnlocked=true;$('audioHint').textContent='AUDIO AKTIF';setTimeout(()=>$('audioHint')?.remove(),1800);document.removeEventListener('pointerdown',unlockAudio);document.removeEventListener('keydown',unlockAudio)}).catch(()=>{$('audioHint').textContent='SENTUH LAYAR SEKALI LAGI UNTUK MEMUTAR MUSIK'})}else{audioUnlocked=true;document.removeEventListener('pointerdown',unlockAudio);document.removeEventListener('keydown',unlockAudio)}}
-function playDashboardMusic(){const music=$('introMusic');if(music){music.pause();music.currentTime=0}}
-function playIntro(){clearTimeout(introTimer);stopHorrorSound();const music=$('introMusic');if(music){music.pause();music.currentTime=0;music.volume=.88;music.onended=enterApp;music.play().catch(()=>{$('audioHint').textContent='BROWSER MEMBLOKIR AUTOPLAY AUDIO'})}$('introScreen').style.display='grid';$('app').style.display='none';$('introScreen').classList.remove('replay');void $('introScreen').offsetWidth;const v=$('introVideo');if(v){v.loop=true;v.onended=null;v.currentTime=0;v.play().catch(()=>{})}}
-document.addEventListener('pointerdown',unlockAudio);document.addEventListener('keydown',unlockAudio);
-window.addEventListener('pageshow',playIntro);
-stats();render();
+function unlockIntroAudio(){const v=$('introVideo');if(!v||audioUnlocked)return;v.muted=false;v.volume=1;v.play().then(()=>{audioUnlocked=true;document.removeEventListener('pointerdown',unlockIntroAudio);document.removeEventListener('keydown',unlockIntroAudio)}).catch(()=>{})}
+function playIntro(){const v=$('introVideo');$('introScreen').style.display='block';$('app').style.display='none';if(v){audioUnlocked=false;v.loop=false;v.muted=true;v.volume=1;v.onended=enterApp;v.currentTime=0;v.play().catch(()=>{})}}
+document.addEventListener('pointerdown',unlockIntroAudio);document.addEventListener('keydown',unlockIntroAudio);window.addEventListener('pageshow',playIntro);playIntro();
 </script></body></html>
