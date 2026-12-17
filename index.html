@@ -325,19 +325,7 @@ function enterApp(){
   $('sessionState').textContent='DEVICE';
   stats();render();
 }
-function playIntro(){
-  appEntered=false;
-  const screen=$('introScreen');
-  if(!screen)return;
-  screen.classList.remove('is-dismissed');
-  screen.style.display='block';
-  screen.removeAttribute('aria-hidden');
-  $('introEnd').hidden=true;
-  $('app').style.display='none';
-  if(introFinishTimer)clearTimeout(introFinishTimer);
-  introFinishTimer=setTimeout(()=>{$('introEnd').hidden=false;introFinishTimer=null},12000);
-}
-$('introEnd').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();enterApp()});
+function playIntro(){enterApp()} $('introEnd').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();enterApp()});
 $('introScreen').addEventListener('click',e=>{if(!$('introEnd').hidden)enterApp()});
 $('introScreen').addEventListener('touchend',e=>{if(!$('introEnd').hidden){e.preventDefault();enterApp()}},{passive:false});
 document.addEventListener('keydown',e=>{if(!$('introEnd').hidden)enterApp()});
