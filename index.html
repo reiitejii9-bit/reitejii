@@ -185,16 +185,63 @@ html,body{background:#000!important}#introScreen.intro-screen{position:fixed!imp
 @keyframes introHintBlink{to{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.banido-intro-bg,.intro-stars,.intro-moon,.intro-ring,.intro-title,.intro-kicker,.intro-subtitle,.intro-credit{animation-duration:.01ms!important;animation-delay:0s!important}}
 
+
+/* V77 reference-matched intro: animated radial streaks, title impact and floating manga panels */
+#introScreen .banido-intro-bg{position:absolute!important;inset:0!important;display:block!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 48%,#310008 0%,#100004 48%,#020001 100%)!important;animation:v77Scene 12s ease both!important}
+#introScreen .intro-stars{position:absolute!important;inset:-35%!important;opacity:.55!important;background-image:radial-gradient(1px 1px at 12% 22%,#ff8a9b 50%,transparent 70%),radial-gradient(2px 2px at 75% 18%,#ff253f 50%,transparent 70%),radial-gradient(1px 1px at 82% 75%,#fff 50%,transparent 70%),radial-gradient(1px 1px at 38% 83%,#ff5268 50%,transparent 70%)!important;background-size:170px 190px!important;animation:v77Stars 12s linear infinite!important}
+#introScreen .intro-burst{position:absolute!important;inset:-45%!important;z-index:1!important;opacity:0!important;background:repeating-conic-gradient(from 0deg at 50% 50%,#ff182c 0deg .35deg,transparent .5deg 5deg,#7d0616 5.2deg 5.45deg,transparent 5.6deg 9deg)!important;mask-image:radial-gradient(ellipse at center,transparent 0%,#000 20%,#000 72%,transparent 100%)!important;animation:v77Burst 12s ease-out both!important}
+#introScreen .intro-smoke{position:absolute!important;inset:35% -30% -25%!important;z-index:1!important;background:radial-gradient(ellipse at 50% 55%,#790c1c66,transparent 66%),linear-gradient(170deg,transparent 35%,#32050caa 70%,transparent 90%)!important;filter:blur(18px)!important;animation:v77Smoke 12s ease-in-out both!important}
+#introScreen .intro-kicker{position:absolute!important;z-index:5!important;top:10%!important;width:100%!important;text-align:center!important;color:#ff8494!important;font:700 9px 'Share Tech Mono',monospace!important;letter-spacing:.48em!important;opacity:0!important;animation:v77Fade .8s .5s forwards!important}
+#introScreen .intro-main-title{position:absolute!important;z-index:6!important;top:24%!important;left:0!important;width:100%!important;text-align:center!important;color:#f3132d!important;font-family:Impact,'Arial Black',Orbitron,sans-serif!important;font-weight:900!important;letter-spacing:.055em!important;line-height:.9!important;text-shadow:0 2px #45000b,2px 3px #65000c,-2px -1px #ff6675,0 0 10px #f00,0 0 32px #d00020!important;opacity:0!important;transform:scale(1.8)!important;animation:v77Title 1.25s 1.05s cubic-bezier(.12,.75,.18,1) forwards!important}
+#introScreen .intro-main-title span{display:block!important;font-size:clamp(28px,8.5vw,58px)!important;white-space:nowrap!important}
+#introScreen .intro-main-title b{display:block!important;margin-top:8px!important;font-size:clamp(34px,10vw,66px)!important;letter-spacing:.2em!important}
+#introScreen .intro-comic-panels{position:absolute!important;z-index:4!important;left:50%!important;top:53%!important;width:min(94vw,510px)!important;height:34%!important;transform:translateX(-50%)!important;perspective:900px!important}
+#introScreen .comic-card{position:absolute!important;top:9%!important;width:29%!important;height:85%!important;overflow:hidden!important;border:2px solid #8d1a27!important;background:linear-gradient(145deg,#d65b38 0%,#401016 42%,#090407 100%)!important;box-shadow:0 0 20px #f0002444,0 12px 30px #000!important;opacity:0!important}
+#introScreen .comic-card:before{content:""!important;position:absolute!important;inset:0!important;background:repeating-linear-gradient(0deg,transparent 0 5px,#09020755 6px 7px)!important;z-index:3!important}
+#introScreen .card-left{left:2%!important;transform:rotateY(24deg) rotateZ(-8deg) translateY(35px)!important;animation:v77CardLeft 1.1s 5.1s forwards!important}
+#introScreen .card-center{left:35.5%!important;top:0!important;height:100%!important;transform:translateY(45px) scale(.8)!important;animation:v77CardCenter 1.1s 5.35s forwards!important}
+#introScreen .card-right{right:2%!important;transform:rotateY(-24deg) rotateZ(8deg) translateY(35px)!important;animation:v77CardRight 1.1s 5.6s forwards!important}
+#introScreen .comic-face{position:absolute!important;left:17%!important;right:17%!important;top:12%!important;height:76%!important;border-radius:48% 48% 35% 35%!important;background:linear-gradient(145deg,#f2b18a 0 28%,#1b1014 29% 54%,#d47b59 55% 100%)!important;clip-path:polygon(50% 0,88% 12%,100% 50%,82% 100%,18% 100%,0 50%,12% 12%)!important;filter:drop-shadow(0 0 9px #090207)!important}
+#introScreen .comic-face:before{content:""!important;position:absolute!important;left:8%!important;right:8%!important;top:34%!important;height:8%!important;background:linear-gradient(90deg,#13070b 0 35%,#f9c7a6 36% 64%,#13070b 65%)!important;box-shadow:0 12px 0 -3px #16080c!important}
+#introScreen .comic-face:after{content:""!important;position:absolute!important;left:35%!important;bottom:18%!important;width:30%!important;height:12%!important;border-bottom:3px solid #350b13!important;border-radius:50%!important}
+#introScreen .face-one{background:linear-gradient(145deg,#f1b08a 0 25%,#10090c 26% 58%,#9b4034 59% 100%)!important}
+#introScreen .face-two{background:linear-gradient(145deg,#dca17e 0 25%,#171014 26% 62%,#e6a16d 63% 100%)!important}
+#introScreen .face-three{background:linear-gradient(145deg,#f3c39b 0 23%,#201015 24% 55%,#9c4a2e 56% 100%)!important}
+#introScreen .comic-card i{position:absolute!important;z-index:4!important;left:0!important;right:0!important;bottom:0!important;height:19%!important;background:linear-gradient(transparent,#080205eF)!important}
+#introScreen .intro-bottom-title{position:absolute!important;z-index:5!important;left:0!important;right:0!important;top:88%!important;text-align:center!important;color:#ff5368!important;font:800 10px Orbitron,sans-serif!important;letter-spacing:.34em!important;opacity:0!important;animation:v77Fade .8s 7.3s forwards!important}
+#introScreen .intro-credit{position:absolute!important;z-index:7!important;left:0!important;right:0!important;bottom:11%!important;text-align:center!important;color:#ff9baa!important;font:700 9px 'Share Tech Mono',monospace!important;letter-spacing:.16em!important;opacity:0!important;animation:v77Fade .8s 10.2s forwards!important}
+#introScreen .intro-credit strong{color:#ff263f!important}
+#introScreen .intro-scanline{position:absolute!important;z-index:8!important;inset:0!important;pointer-events:none!important;background:repeating-linear-gradient(0deg,transparent 0 3px,#ff173008 4px 5px)!important}
+#introScreen .intro-vignette{position:absolute!important;z-index:9!important;inset:0!important;pointer-events:none!important;background:radial-gradient(ellipse at center,transparent 35%,#000b 100%)!important}
+#introScreen .intro-end{z-index:20!important}
+@keyframes v77Scene{0%,100%{filter:brightness(.75)}18%,30%{filter:brightness(1.35)}55%{filter:brightness(.9)}}
+@keyframes v77Stars{to{transform:translate3d(8%,12%,0) rotate(12deg)}}
+@keyframes v77Burst{0%{opacity:0;transform:scale(.12) rotate(0)}18%{opacity:.95;transform:scale(.65) rotate(35deg)}55%{opacity:.75;transform:scale(1.15) rotate(90deg)}100%{opacity:.4;transform:scale(1.5) rotate(160deg)}}
+@keyframes v77Smoke{0%{opacity:0;transform:scale(.7)}35%,75%{opacity:1;transform:scale(1.1)}100%{opacity:.2;transform:scale(1.3)}}
+@keyframes v77Fade{to{opacity:1}}
+@keyframes v77Title{0%{opacity:0;transform:scale(1.8) translateY(30px);filter:blur(9px)}65%{opacity:1;transform:scale(.94) translateY(-3px);filter:blur(0);text-shadow:5px 0 #ff001e,-4px 0 #720018,0 0 35px #f00}78%{transform:scale(1.04) skewX(-4deg)}100%{opacity:1;transform:scale(1) skewX(0)}}
+@keyframes v77CardLeft{to{opacity:1;transform:rotateY(24deg) rotateZ(-8deg) translateY(0)}}
+@keyframes v77CardCenter{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes v77CardRight{to{opacity:1;transform:rotateY(-24deg) rotateZ(8deg) translateY(0)}}
+@media(max-height:620px){#introScreen .intro-main-title{top:17%!important}#introScreen .intro-comic-panels{top:48%!important;height:38%!important}#introScreen .intro-bottom-title{top:89%!important}#introScreen .intro-credit{bottom:5%!important}}
+@media(prefers-reduced-motion:reduce){#introScreen .intro-burst,#introScreen .intro-stars,#introScreen .intro-smoke{animation:none!important}}
+
 </style></head><body>
-<section id="introScreen" class="intro-screen" aria-label="BANIDO animated intro">
-  <div class="banido-intro-bg"><div class="intro-stars"></div><div class="intro-moon"></div><div class="intro-ring"></div>
-    <div class="intro-kicker">SYSTEM INITIALIZING</div>
-    <div class="intro-title">BANIDO</div>
-    <div class="intro-subtitle">CONTROL NEXUS</div>
-    <div class="intro-credit">BANIDO-C1NZ4 · DEVELOPED BY N4HM13R NODDEV WITH REÍNALD</div>
-    <div class="intro-scanline"></div>
+<section id="introScreen" class="intro-screen" aria-label="BANIDO cinematic intro">
+  <div class="banido-intro-bg">
+    <div class="intro-stars"></div><div class="intro-burst"></div><div class="intro-smoke"></div>
+    <div class="intro-kicker">SYSTEM INITIALIZING // V77</div>
+    <div class="intro-main-title"><span>BANIDO-C1NZ4</span><b>V77</b></div>
+    <div class="intro-comic-panels" aria-hidden="true">
+      <div class="comic-card card-left"><div class="comic-face face-one"></div><i></i></div>
+      <div class="comic-card card-center"><div class="comic-face face-two"></div><i></i></div>
+      <div class="comic-card card-right"><div class="comic-face face-three"></div><i></i></div>
+    </div>
+    <div class="intro-bottom-title">BANIDO // CONTROL NEXUS</div>
+    <div class="intro-credit">DEVELOPED BY <strong>N4HM13R NODDEV</strong> · WITH <strong>REÍNALD</strong></div>
+    <div class="intro-scanline"></div><div class="intro-vignette"></div>
   </div>
-  <div id="introEnd" class="intro-end" hidden><div class="intro-end-inner"><div class="intro-end-brand">BANIDO</div><div class="intro-end-prompt">PENCET DI MANA SAJA</div><div class="intro-end-sub">UNTUK MASUK KE DASHBOARD</div><div class="intro-end-hint">TOUCH TO CONTINUE</div></div></div>
+  <div id="introEnd" class="intro-end" hidden><div class="intro-end-inner"><div class="intro-end-brand">BANIDO-C1NZ4</div><div class="intro-end-prompt">PENCET DI MANA SAJA</div><div class="intro-end-sub">UNTUK MASUK KE DASHBOARD</div><div class="intro-end-hint">TOUCH TO CONTINUE</div></div></div>
 </section>
 <div id="app" class="app"><aside class="sidebar"><div class="brand"><div class="sigil">B</div><div><h1>BANIDO</h1><small>CONTROL NEXUS // v3.0</small></div></div><div class="nav-label">MAIN MENU</div><nav class="nav"><button class="active" data-view="dashboard">◈ &nbsp; Dashboard</button><button data-view="command">⌘ &nbsp; Command Center</button><button data-view="reports">▤ &nbsp; Reports & History</button><button data-view="otp-lab">◎ &nbsp; OTP Test Lab</button><button data-view="group-lock">▣ &nbsp; WA Group Lock</button><button data-view="api">⌁ &nbsp; API Center</button><button data-view="anime">✦ &nbsp; Visual Theme</button></nav><div class="side-bottom">SYSTEM STATUS: <span style="color:var(--neon)">ONLINE</span><br>ON-DEVICE CASE NOTES</div></aside>
 <main class="main"><header class="topbar"><div><h2 id="pageTitle">DASHBOARD</h2><p>Control Nexus / Secure workspace</p></div><div class="top-actions"><span class="pill" id="connection">● LOCAL MODE</span><span class="pill" id="userBadge">USER</span><span class="pill">OFFLINE MODE</span></div></header>
@@ -264,7 +311,7 @@ function playIntro(){
   $('introEnd').hidden=true;
   $('app').style.display='none';
   if(introFinishTimer)clearTimeout(introFinishTimer);
-  introFinishTimer=setTimeout(()=>{$('introEnd').hidden=false;introFinishTimer=null},9000);
+  introFinishTimer=setTimeout(()=>{$('introEnd').hidden=false;introFinishTimer=null},12000);
 }
 $('introEnd').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();enterApp()});
 $('introScreen').addEventListener('click',e=>{if(!$('introEnd').hidden)enterApp()});
