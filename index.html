@@ -318,6 +318,6 @@ $('apiState').textContent='LOCAL';
 $('sessionState').textContent='DEVICE';
 stats();render();
 
-const openingCredit=document.getElementById('openingCredit');
-window.setTimeout(()=>{document.getElementById('app').classList.add('credit-ready');openingCredit.classList.add('credit-out');window.setTimeout(()=>openingCredit.remove(),600)},3000);
+/* Welcome screen fallback: dijalankan terpisah dari skrip fitur agar error fitur tidak menahan layar. */
+window.setTimeout(()=>{const app=document.getElementById('app');const welcome=document.getElementById('openingCredit');if(app){app.classList.add('credit-ready');app.style.visibility='visible'}if(welcome){welcome.classList.add('credit-out');window.setTimeout(()=>welcome.remove(),350)}},1800);
 </script></body></html>
