@@ -155,8 +155,47 @@ html,body{background:#000!important}#introScreen.intro-screen{position:fixed!imp
 @keyframes introHintBlink{to{opacity:.35}}
 
 #introScreen.intro-screen.is-dismissed{display:none!important;visibility:hidden!important;pointer-events:none!important;z-index:-1!important}
+
+/* Lightweight CSS intro for Android WebView: no external video or autoplay dependency */
+#introScreen.intro-screen{position:fixed!important;inset:0!important;z-index:999999!important;display:block!important;padding:0!important;margin:0!important;background:#020000!important;overflow:hidden!important}
+.banido-intro-bg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#45000e 0%,#180006 35%,#030002 76%);animation:banidoBgPulse 9s ease both}
+.intro-stars{position:absolute;inset:-30%;opacity:.7;background-image:radial-gradient(2px 2px at 15% 20%,#ff9aa9 45%,transparent 60%),radial-gradient(1px 1px at 70% 30%,#fff 45%,transparent 60%),radial-gradient(2px 2px at 85% 72%,#ff294d 45%,transparent 60%),radial-gradient(1px 1px at 35% 80%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 55% 12%,#ff7185 45%,transparent 60%);background-size:220px 190px;animation:starDrift 14s linear infinite}
+.intro-moon{position:absolute;width:min(62vw,340px);aspect-ratio:1;border-radius:50%;top:15%;left:50%;transform:translateX(-50%);background:radial-gradient(circle at 35% 32%,#ff9aa5 0%,#d20b2e 38%,#690014 70%,#1b0008 100%);box-shadow:0 0 35px #ff163c99,0 0 110px #c4002d66;opacity:0;animation:moonRise 5s 1s ease-out forwards}
+.intro-ring{position:absolute;width:min(85vw,470px);aspect-ratio:1;border:1px solid #ff315366;border-radius:50%;box-shadow:0 0 35px #ff174433;animation:ringSpin 12s linear infinite}
+.intro-kicker{position:absolute;top:14%;color:#ff9baa;font:700 10px 'Share Tech Mono',monospace;letter-spacing:.45em;opacity:0;animation:fadeIn .8s .4s forwards}
+.intro-title{position:relative;margin-top:5vh;color:#fff;font:800 clamp(42px,13vw,82px) Orbitron,sans-serif;letter-spacing:.17em;text-shadow:0 0 10px #ff1744,0 0 34px #ff002f;opacity:0;transform:translateY(22px) scale(.82);animation:titleReveal 1.2s 3.1s cubic-bezier(.2,.8,.2,1) forwards}
+.intro-subtitle{position:relative;margin-top:8px;color:#ff647c;font:700 clamp(11px,3vw,15px) 'Share Tech Mono',monospace;letter-spacing:.55em;opacity:0;animation:fadeIn 1s 4.2s forwards}
+.intro-credit{position:absolute;bottom:9%;padding:0 18px;text-align:center;color:#a85a68;font:10px 'Share Tech Mono',monospace;letter-spacing:.12em;opacity:0;animation:fadeIn 1s 5s forwards}
+.intro-scanline{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#ff174408 4px 5px);mix-blend-mode:screen}
+#introScreen .intro-end{position:absolute;inset:0;z-index:20;display:grid!important;place-items:center;padding:24px;background:radial-gradient(ellipse at center,#31000cdd 0%,#080003f5 72%);color:#fff;text-align:center;cursor:pointer;touch-action:manipulation}
+#introScreen .intro-end[hidden]{display:none!important}
+#introScreen .intro-end-inner{display:flex!important;flex-direction:column;align-items:center;gap:13px;animation:introEndPulse 1.8s ease-in-out infinite}
+#introScreen .intro-end-brand{display:block!important;color:#ff294d;font:800 clamp(30px,9vw,54px) Orbitron,sans-serif;letter-spacing:.22em;text-shadow:0 0 22px #ff1744}
+#introScreen .intro-end-prompt{display:block!important;color:#fff;font:800 clamp(17px,5vw,25px) Orbitron,sans-serif;letter-spacing:.08em;text-shadow:0 0 14px #ff1744}
+#introScreen .intro-end-sub,#introScreen .intro-end-hint{display:block!important;color:#ff8da0;font:600 12px 'Share Tech Mono',monospace;letter-spacing:.2em}
+#introScreen .intro-end-hint{margin-top:18px;color:#aaa;font-size:10px;animation:introHintBlink 1.2s steps(2,start) infinite}
+#introScreen.intro-screen.is-dismissed{display:none!important;visibility:hidden!important;pointer-events:none!important;z-index:-1!important}
+@keyframes banidoBgPulse{0%,100%{filter:brightness(.72)}45%,65%{filter:brightness(1.25)}}
+@keyframes starDrift{to{transform:translate3d(6%,4%,0)}}
+@keyframes moonRise{0%{opacity:0;transform:translate(-50%,28px) scale(.72)}100%{opacity:.9;transform:translate(-50%,0) scale(1)}}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@keyframes titleReveal{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes introEndPulse{50%{filter:drop-shadow(0 0 14px #ff174477);transform:scale(1.025)}}
+@keyframes introHintBlink{to{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.banido-intro-bg,.intro-stars,.intro-moon,.intro-ring,.intro-title,.intro-kicker,.intro-subtitle,.intro-credit{animation-duration:.01ms!important;animation-delay:0s!important}}
+
 </style></head><body>
-<section id="introScreen" class="intro-screen" aria-label="Intro video BANIDO"><video id="introVideo" autoplay muted playsinline preload="auto"><source src="https://files.catbox.moe/amljry.mp4" type="video/mp4"></video><div id="introEnd" class="intro-end" hidden><div class="intro-end-inner"><div class="intro-end-brand">BANIDO</div><div class="intro-end-prompt">PENCET DI MANA SAJA</div><div class="intro-end-sub">UNTUK MASUK KE DASHBOARD</div><div class="intro-end-hint">TOUCH TO CONTINUE</div></div></div></section>
+<section id="introScreen" class="intro-screen" aria-label="BANIDO animated intro">
+  <div class="banido-intro-bg"><div class="intro-stars"></div><div class="intro-moon"></div><div class="intro-ring"></div>
+    <div class="intro-kicker">SYSTEM INITIALIZING</div>
+    <div class="intro-title">BANIDO</div>
+    <div class="intro-subtitle">CONTROL NEXUS</div>
+    <div class="intro-credit">BANIDO-C1NZ4 · DEVELOPED BY N4HM13R NODDEV WITH REÍNALD</div>
+    <div class="intro-scanline"></div>
+  </div>
+  <div id="introEnd" class="intro-end" hidden><div class="intro-end-inner"><div class="intro-end-brand">BANIDO</div><div class="intro-end-prompt">PENCET DI MANA SAJA</div><div class="intro-end-sub">UNTUK MASUK KE DASHBOARD</div><div class="intro-end-hint">TOUCH TO CONTINUE</div></div></div>
+</section>
 <div id="app" class="app"><aside class="sidebar"><div class="brand"><div class="sigil">B</div><div><h1>BANIDO</h1><small>CONTROL NEXUS // v3.0</small></div></div><div class="nav-label">MAIN MENU</div><nav class="nav"><button class="active" data-view="dashboard">◈ &nbsp; Dashboard</button><button data-view="command">⌘ &nbsp; Command Center</button><button data-view="reports">▤ &nbsp; Reports & History</button><button data-view="otp-lab">◎ &nbsp; OTP Test Lab</button><button data-view="group-lock">▣ &nbsp; WA Group Lock</button><button data-view="api">⌁ &nbsp; API Center</button><button data-view="anime">✦ &nbsp; Visual Theme</button></nav><div class="side-bottom">SYSTEM STATUS: <span style="color:var(--neon)">ONLINE</span><br>ON-DEVICE CASE NOTES</div></aside>
 <main class="main"><header class="topbar"><div><h2 id="pageTitle">DASHBOARD</h2><p>Control Nexus / Secure workspace</p></div><div class="top-actions"><span class="pill" id="connection">● LOCAL MODE</span><span class="pill" id="userBadge">USER</span><span class="pill">OFFLINE MODE</span></div></header>
 <section id="dashboard" class="view active"><div class="hero"><div><div class="eyebrow">WELCOME TO BANIDO</div><h1>CONTROL NEXUS</h1><p>Pilih direktori fitur untuk memulai. Semua catatan tersimpan di perangkat ini.</p><button class="btn primary" data-go="command">OPEN COMMAND CENTER</button><div class="developer-credit">DEVELOPER <span>N4HM13R NODDEV</span> <i>WITH</i> <span>REÍNALD</span></div></div></div><div class="panel acido-panel"><div class="acido-head"><div><div class="eyebrow">BANIDO INFORMATION</div><h3>GET ALL INFORMATION</h3><p class="hint">Dapatkan informasi dan pembaruan BANIDO melalui Telegram.</p><a class="btn primary" href="https://t.me/ryztyl" target="_blank" rel="noopener noreferrer">OPEN TELEGRAM · t.me/ryztyl</a></div></div></div><div class="stats"><div class="stat"><small>TOTAL REPORTS</small><strong id="total">0</strong><span>Semua catatan tersimpan</span></div><div class="stat"><small>DRAFTS</small><strong id="drafts">0</strong><span>Belum siap dikirim</span></div><div class="stat"><small>READY</small><strong id="ready">0</strong><span>Perlu dikirim manual</span></div><div class="stat"><small>IN REVIEW</small><strong id="reviewed">0</strong><span>Ditinjau / selesai</span></div></div><div class="feature-directory"><div class="feature-heading"><div class="eyebrow">BANIDO MODULES</div><h3>ALL FEATURES</h3><p class="hint">Pilih salah satu kotak fitur untuk membukanya.</p></div><div class="tiles feature-grid"><button class="tile feature-card" data-go="dashboard"><span class="feature-icon">◈</span><b>DASHBOARD</b><span>Ringkasan sistem dan statistik utama.</span></button><button class="tile feature-card" data-go="command"><span class="feature-icon">⌘</span><b>COMMAND CENTER</b><span>Buka direktori perintah dan modul BANIDO.</span></button><button class="tile feature-card" data-go="reports"><span class="feature-icon">▤</span><b>REPORT MANAGER</b><span>Buat, cari, edit, dan kelola catatan laporan.</span></button><button class="tile feature-card" data-go="api"><span class="feature-icon">⌁</span><b>API CENTER</b><span>Lihat status penyimpanan dan data perangkat.</span></button><button class="tile feature-card" data-go="anime"><span class="feature-icon">✦</span><b>VISUAL THEME</b><span>Atur suasana visual workspace BANIDO.</span></button><button class="tile feature-card" data-go="settings"><span class="feature-icon">⚙</span><b>SECURITY SETTINGS</b><span>Informasi sesi dan keamanan penyimpanan lokal.</span></button></div></div></section>
@@ -199,13 +238,38 @@ function renderWaLog(){$('waLockState').textContent=waGroupLocked?'LOCKED · SIM
 $('waRun').onclick=()=>{const raw=$('waCommand').value.trim();const cmd=raw.toLowerCase().replace(/\s+/g,' ');let message='Perintah tidak dikenal. Gunakan ime, me, lock, unlock, atau status.';if(cmd==='ime'||cmd==='help')message='Bantuan: me = tampilkan mode lokal; lock = simulasi kunci; unlock = simulasi buka; status = lihat status.';else if(cmd==='me')message='Mode: PANEL SIMULASI LOKAL. Tidak terhubung ke WhatsApp.';else if(cmd==='lock'){waGroupLocked=true;message='Status simulasi diubah menjadi LOCKED. Tidak ada perubahan pada grup WhatsApp.'}else if(cmd==='unlock'){waGroupLocked=false;message='Status simulasi diubah menjadi UNLOCKED. Tidak ada perubahan pada grup WhatsApp.'}else if(cmd==='status')message='Status saat ini: '+(waGroupLocked?'LOCKED':'UNLOCKED')+' (simulasi lokal).';waLogs.push({command:raw.toUpperCase()||'EMPTY',message,time:new Date().toLocaleString('id-ID')});$('waCommand').value='';renderWaLog();toast('PERINTAH DIPROSES SECARA LOKAL')};
 $('waClear').onclick=()=>{waLogs=[];renderWaLog();toast('LOG WA DIBERSIHKAN')};
 $('testApi').onclick=()=>{$('apiState').textContent='LOCAL';toast('MODE OFFLINE — TIDAK PERLU SERVER')};
-function enterApp(){const v=$('introVideo');if(v){v.onended=null;v.onerror=null;v.pause()}if(introRecoveryTimer){clearTimeout(introRecoveryTimer);introRecoveryTimer=null}$('introScreen').style.display='none';$('app').style.display='block';$('connection').textContent='● LOCAL MODE';$('userBadge').textContent='ON-DEVICE';$('apiState').textContent='LOCAL';$('sessionState').textContent='DEVICE';stats();render()}
-function showIntroEnd(message){const end=$('introEnd');if(!end)return;if(message){const prompt=end.querySelector('.intro-end-prompt');const sub=end.querySelector('.intro-end-sub');prompt.textContent='INTRO GAGAL DIMUAT';sub.textContent='MUAT ULANG HALAMAN UNTUK MENCOBA LAGI';end.style.cursor='default';end.onclick=e=>e.stopPropagation();return;}end.hidden=false;if(introRecoveryTimer){clearTimeout(introRecoveryTimer);introRecoveryTimer=null}}
-let audioUnlocked=false,introRecoveryTimer=null,introStarted=false,introStallTimer=null,introRetryCount=0;
-function clearIntroStall(){if(introStallTimer){clearTimeout(introStallTimer);introStallTimer=null}}
-function recoverStalledIntro(){clearIntroStall();const v=$('introVideo');if(!v||appEntered||!$('introEnd').hidden)return;if(introRetryCount>=2){showIntroEnd(false);return}introRetryCount++;try{if(v.readyState>=2){v.currentTime=Math.min((v.currentTime||0)+0.15,Math.max(0,(v.duration||0)-0.2))}v.play().catch(()=>{if(introRetryCount>=2)showIntroEnd(false)})}catch(e){}introStallTimer=setTimeout(()=>{if(v.paused||v.readyState<3)recoverStalledIntro()},7000)}
-function watchIntroStall(){clearIntroStall();introStallTimer=setTimeout(()=>recoverStalledIntro(),8000)}
-function unlockIntroAudio(){const v=$('introVideo');if(!v||audioUnlocked||$('introScreen').style.display==='none'||!$('introEnd').hidden)return;v.muted=false;v.volume=1;v.play().then(()=>{audioUnlocked=true;document.removeEventListener('pointerdown',unlockIntroAudio);document.removeEventListener('touchstart',unlockIntroAudio);document.removeEventListener('keydown',unlockIntroAudio)}).catch(()=>{v.muted=true})}
-function playIntro(){const v=$('introVideo');if(!v||introStarted)return;introStarted=true;introRetryCount=0;clearIntroStall();$('introEnd').hidden=true;$('introScreen').style.display='block';$('app').style.display='none';v.loop=false;v.muted=true;v.volume=1;v.preload='auto';v.onended=()=>{clearIntroStall();showIntroEnd(false)};v.onerror=()=>{clearIntroStall();showIntroEnd(false)};v.onplaying=()=>{clearIntroStall();if(introRecoveryTimer){clearTimeout(introRecoveryTimer);introRecoveryTimer=null}};v.ontimeupdate=()=>{if(!v.paused&&!v.ended)watchIntroStall()};v.onwaiting=watchIntroStall;v.onstalled=watchIntroStall;v.play().catch(()=>{introRecoveryTimer=setTimeout(()=>{if(!v.ended&&v.paused){v.play().catch(()=>showIntroEnd(false))}},1200)});introRecoveryTimer=setTimeout(()=>{if(!v.ended&&v.paused&&v.readyState===0)showIntroEnd(false)},15000)}
-let appEntered=false;function enterApp(){if(appEntered)return;appEntered=true;const v=$('introVideo');if(v){v.onended=null;v.onerror=null;v.pause()}if(introRecoveryTimer){clearTimeout(introRecoveryTimer);introRecoveryTimer=null}clearIntroStall();$('introScreen').classList.add('is-dismissed');$('introScreen').style.display='none';$('introEnd').hidden=true;$('app').style.display='block';$('connection').textContent='● LOCAL MODE';$('userBadge').textContent='ON-DEVICE';$('apiState').textContent='LOCAL';$('sessionState').textContent='DEVICE';stats();render()}$('introEnd').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();enterApp()});$('introScreen').addEventListener('pointerup',e=>{if(!$('introEnd').hidden){e.preventDefault();enterApp()}},true);$('introScreen').addEventListener('touchend',e=>{if(!$('introEnd').hidden){e.preventDefault();enterApp()}},{capture:true,passive:false});$('introScreen').addEventListener('click',e=>{if(!$('introEnd').hidden)enterApp()},true);document.addEventListener('pointerdown',unlockIntroAudio,{passive:true});document.addEventListener('touchstart',unlockIntroAudio,{passive:true});document.addEventListener('keydown',e=>{if(!$('introEnd').hidden)enterApp();else unlockIntroAudio()});window.addEventListener('pageshow',e=>{if(e.persisted){appEntered=false;introStarted=false;playIntro()}});playIntro();
+let appEntered=false;
+let introFinishTimer=null;
+function enterApp(){
+  if(appEntered)return;
+  appEntered=true;
+  if(introFinishTimer){clearTimeout(introFinishTimer);introFinishTimer=null}
+  const screen=$('introScreen');
+  if(screen){screen.classList.add('is-dismissed');screen.style.display='none';screen.setAttribute('aria-hidden','true')}
+  $('introEnd').hidden=true;
+  $('app').style.display='block';
+  $('connection').textContent='● LOCAL MODE';
+  $('userBadge').textContent='ON-DEVICE';
+  $('apiState').textContent='LOCAL';
+  $('sessionState').textContent='DEVICE';
+  stats();render();
+}
+function playIntro(){
+  appEntered=false;
+  const screen=$('introScreen');
+  if(!screen)return;
+  screen.classList.remove('is-dismissed');
+  screen.style.display='block';
+  screen.removeAttribute('aria-hidden');
+  $('introEnd').hidden=true;
+  $('app').style.display='none';
+  if(introFinishTimer)clearTimeout(introFinishTimer);
+  introFinishTimer=setTimeout(()=>{$('introEnd').hidden=false;introFinishTimer=null},9000);
+}
+$('introEnd').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();enterApp()});
+$('introScreen').addEventListener('click',e=>{if(!$('introEnd').hidden)enterApp()});
+$('introScreen').addEventListener('touchend',e=>{if(!$('introEnd').hidden){e.preventDefault();enterApp()}},{passive:false});
+document.addEventListener('keydown',e=>{if(!$('introEnd').hidden)enterApp()});
+window.addEventListener('pageshow',e=>{if(e.persisted)playIntro()});
+playIntro();
 </script></body></html>
