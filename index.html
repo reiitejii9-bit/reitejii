@@ -250,18 +250,33 @@ html,body{background:#000!important}#introScreen.intro-screen{position:fixed!imp
 @keyframes v77Credits{0%{opacity:0;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
 @media(max-height:650px){#introScreen .intro-main-title{top:12%!important}#introScreen .intro-comic-panels{top:38%!important;height:52%!important}}
 
+
+/* Death Note-inspired visual treatment: gothic notebook, Kira investigation, manga shadows */
+#introScreen .banido-intro-bg:before{content:"DEATH NOTE";position:absolute;z-index:2;left:50%;top:53%;transform:translate(-50%,-50%) rotate(-9deg);font:900 clamp(48px,14vw,112px) Georgia,serif;letter-spacing:.08em;color:#d8d5d0;opacity:.075;text-shadow:0 3px 0 #70000c,0 0 22px #d00020;white-space:nowrap;pointer-events:none}
+#introScreen .intro-kicker{color:#e5d9d5!important;letter-spacing:.38em!important;text-shadow:0 0 9px #d00020!important}
+#introScreen .intro-main-title span{font-family:Georgia,"Times New Roman",serif!important;font-weight:900!important;letter-spacing:.025em!important;color:#e8e3df!important;text-shadow:2px 2px 0 #7c0011,0 0 16px #e00020,0 0 32px #69000b!important}
+#introScreen .intro-main-title b{font-family:Georgia,serif!important;color:#bd001b!important;text-shadow:0 0 18px #e00020!important}
+#introScreen .comic-card{border-color:#a88b8b!important;background-image:linear-gradient(145deg,#d7d3d0 0%,#5b5557 34%,#09080a 72%,#7e0718 100%)!important;box-shadow:0 0 18px #9e001b88,0 10px 30px #000!important}
+#introScreen .face-one{background:radial-gradient(ellipse at 50% 56%,#d8c7bd 0 27%,transparent 28%),repeating-conic-gradient(from 235deg at 50% 24%,#08070a 0 8deg,#30272b 9deg 14deg,#08070a 15deg 22deg)!important}
+#introScreen .face-two{background:radial-gradient(ellipse at 50% 58%,#d9d2ce 0 28%,transparent 29%),repeating-conic-gradient(from 210deg at 50% 25%,#08070a 0 7deg,#51494a 8deg 12deg,#08070a 13deg 20deg)!important}
+#introScreen .face-three{background:radial-gradient(ellipse at 50% 55%,#777074 0 25%,transparent 26%),linear-gradient(180deg,#050406 0 42%,#4b0010 43% 100%)!important}
+#introScreen .comic-face:before{background:linear-gradient(90deg,#080609 0 35%,#e5d8d0 36% 42%,#080609 43% 57%,#e5d8d0 58% 64%,#080609 65%)!important;box-shadow:0 0 8px #b00020,0 13px 0 -2px #080808!important}
+#introScreen .intro-bottom-title{font-family:Georgia,serif!important;letter-spacing:.22em!important;color:#e7d9d9!important;text-shadow:0 0 10px #c00020!important}
+#introScreen .intro-credit-roll{background:radial-gradient(ellipse,#1b0008f2,#020102 75%)!important}
+#introScreen .intro-credit-roll strong{font-family:Georgia,serif!important}
+
 </style></head><body>
 <section id="introScreen" class="intro-screen" aria-label="BANIDO cinematic intro">
   <div class="banido-intro-bg">
     <div class="intro-stars"></div><div class="intro-burst"></div><div class="intro-smoke"></div>
-    <div class="intro-kicker">SYSTEM INITIALIZING // V77</div>
+    <div class="intro-kicker">KIRA INVESTIGATION // V77</div>
     <div class="intro-main-title"><span>BANIDO-C1NZ4</span><b>V77</b></div>
     <div class="intro-comic-panels" aria-hidden="true">
       <div class="comic-card card-left"><div class="comic-face face-one"></div><i></i></div>
       <div class="comic-card card-center"><div class="comic-face face-two"></div><i></i></div>
       <div class="comic-card card-right"><div class="comic-face face-three"></div><i></i></div>
     </div>
-    <div class="intro-bottom-title">BANIDO // CONTROL NEXUS</div>
+    <div class="intro-bottom-title">DEATH NOTE // BANIDO-C1NZ4</div>
     <div class="intro-credit">DEVELOPED BY <strong>N4HM13R NODDEV</strong> · WITH <strong>REÍNALD</strong></div>
     <div class="intro-scanline"></div><div class="intro-vignette"></div><div class="intro-credit-roll"><span>PEMBUAT</span><strong>REÍNALD</strong><span>CREDIT II EDITOR</span><strong>RAPPSAYZ</strong></div>
   </div>
