@@ -300,6 +300,7 @@ body{background:radial-gradient(ellipse at 10% 0,#123c7550,transparent 34%),radi
 @media(max-width:700px){.ref-banner{min-height:285px;padding:15px}.ref-title{font-size:clamp(43px,11vw,70px)}.ref-crown{font-size:49px}.ref-tabs{gap:7px}.ref-tab{font-size:11px;padding:13px 3px}.ref-grid{gap:10px}.ref-card{min-height:145px;padding:13px 12px;border-radius:18px}.ref-card b{font-size:12px}.ref-card small{font-size:11px}.ref-icon{width:41px;height:41px;font-size:22px}.ref-alert{padding:13px;border-radius:17px}.ref-alert>span{font-size:39px}.ref-alert b{font-size:12px}.ref-alert p{font-size:11px}}
 
 /* BANIDO profile welcome screen */
+.intro-top #introBackButton{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:9px 11px;border:1px solid #168dff;border-radius:10px;background:#0b1d35;color:#f2f5ff;font:600 10px Orbitron;letter-spacing:.5px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
 .profile-intro .intro-actions{position:static!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px!important;margin:16px 0 22px!important;width:100%}
 .profile-intro .intro-actions button{min-width:0!important;min-height:58px!important;padding:7px 3px!important;border:1px solid #c8f34e!important;border-radius:13px!important;background:#10213a!important;color:#fff!important;font:600 20px Orbitron!important;box-shadow:0 0 8px #c8f34e22!important;touch-action:manipulation}
 .profile-intro .intro-actions button small{display:block;margin-top:3px;color:#9aabc6;font:10px Orbitron!important;letter-spacing:1px}
@@ -322,7 +323,7 @@ body{background:radial-gradient(ellipse at 10% 0,#123c7550,transparent 34%),radi
 @media(max-width:430px){.profile-intro{padding:12px}.intro-top{height:62px;font-size:11px}.intro-hero{height:220px}.profile-card{padding:22px 12px 15px}.profile-stats{gap:6px}.profile-stats>div{min-height:108px}.profile-stats b{font-size:9px}.profile-stats strong{font-size:15px}.intro-actions{gap:12px}.intro-actions button{width:84px;height:84px}}
 </style></head><body>
 <div id="profileIntro" class="profile-intro">
- <div class="intro-top"><span>☰ &nbsp; BANIDO CONTROL</span><span class="intro-wave">▥▥▥</span><span>◖</span><span>ⓘ</span></div>
+ <div class="intro-top"><button id="introBackButton" type="button" aria-label="Kembali">← KEMBALI</button><span>☰ &nbsp; BANIDO CONTROL</span><span class="intro-wave">▥▥▥</span><span>◖</span><span>ⓘ</span></div>
  <div class="intro-hero"><div class="intro-live">● LIVE</div><div class="intro-online">● <b id="introOnline">1 online</b></div><div class="intro-art"><div class="intro-eyes">◉　◉</div><div class="intro-brand">BANIDO<span>✕</span></div><small>C1NZ4 // CONTROL INTERFACE</small></div></div>
  <div class="profile-card">
   <label class="avatar-wrap" for="profilePhoto"><img id="profileAvatar" alt="Foto profil" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%230b1d35'/%3E%3Ccircle cx='50' cy='36' r='18' fill='%23168dff'/%3E%3Cpath d='M15 92c3-23 17-34 35-34s32 11 35 34' fill='%23168dff'/%3E%3C/svg%3E"><span>EDIT</span></label>
@@ -399,6 +400,7 @@ $('cancelProfile').onclick=()=>profileModal.hidden=true;
 $('saveProfile').onclick=()=>{profileData.name=$('profileNameInput').value.trim()||'Pengguna BANIDO';localStorage.setItem(profileStoreKey,JSON.stringify(profileData));updateProfileUI();profileModal.hidden=true};
 $('profilePhoto').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('PILIH FILE GAMBAR');return}if(f.size>1800000){toast('FOTO MAKSIMAL 1.8 MB');return}const reader=new FileReader();reader.onload=()=>{profileData.photo=String(reader.result||'');try{localStorage.setItem(profileStoreKey,JSON.stringify(profileData));updateProfileUI();toast('FOTO PROFIL TERSIMPAN DI PERANGKAT')}catch(err){toast('PENYIMPANAN PENUH — COBA FOTO LEBIH KECIL')}};reader.readAsDataURL(f)};
 $('enterControl').onclick=()=>{profileIntro.style.display='none';go('dashboard')};
+$('introBackButton').onclick=()=>{if(window.history.length>1)window.history.back();else toast('INI HALAMAN AWAL BANIDO')};
 $('introEditProfile').onclick=()=>$('editProfile').click();$('introFeatures').onclick=()=>$('enterControl').click();
 stats();render();
 
