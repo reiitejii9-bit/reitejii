@@ -401,4 +401,37 @@ stats();render();
 
 </script>
 <script>
+
+<style>
+#banido-music-player{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#07130f;border:1px solid #00ff73;border-radius:12px;box-shadow:0 0 22px #00ff7340;color:#eafff0;font:12px 'Share Tech Mono',monospace}
+#banido-music-player button{border:1px solid #00ff73;background:#0b2116;color:#eafff0;border-radius:8px;padding:8px 11px;cursor:pointer}
+#banido-music-player input{width:76px;accent-color:#00ff73}
+#banido-music-player .music-label{color:#00ff73;letter-spacing:1px}
+@media(max-width:480px){#banido-music-player{right:10px;bottom:10px;left:10px;justify-content:space-between}}
+</style>
+<div id="banido-music-player" aria-label="Pemutar musik BANIDO">
+  <button id="banido-music-toggle" type="button" aria-label="Putar musik">▶ PLAY</button>
+  <span class="music-label">BANIDO BGM</span>
+  <label for="banido-music-volume">VOL</label>
+  <input id="banido-music-volume" type="range" min="0" max="1" step="0.05" value="0.65">
+  <audio id="banido-music-audio" preload="none" loop src="https://www.dropbox.com/scl/fi/rc6tm3h5twe2a48jmemsa/bgm-banido.mp3?rlkey=mmpgom6k2c6prs5rjn930d27x&raw=1"></audio>
+</div>
+<script>
+(function(){
+ const audio=document.getElementById('banido-music-audio');
+ const toggle=document.getElementById('banido-music-toggle');
+ const volume=document.getElementById('banido-music-volume');
+ if(!audio||!toggle||!volume)return;
+ audio.volume=Number(volume.value);
+ toggle.addEventListener('click',async function(){
+   if(audio.paused){
+     try{await audio.play();toggle.textContent='❚❚ PAUSE';toggle.setAttribute('aria-label','Jeda musik')}
+     catch(e){toggle.textContent='PLAY';}
+   }else{audio.pause();toggle.textContent='▶ PLAY';toggle.setAttribute('aria-label','Putar musik')}
+ });
+ volume.addEventListener('input',function(){audio.volume=Number(volume.value)});
+ audio.addEventListener('ended',function(){toggle.textContent='▶ PLAY'});
+})();
+</script>
+
 </body></html>
